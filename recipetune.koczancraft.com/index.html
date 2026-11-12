@@ -277,8 +277,26 @@
         </div>
       </section>
 
+      <!-- Nutrition (1.1.0) -->
+      <section class="wrap feature" id="nutrition">
+        <div class="copy reveal">
+          <div class="kicker" data-i18n="nutr.k"></div>
+          <h2 data-i18n="nutr.t"></h2>
+          <p data-i18n="nutr.p"></p>
+          <ul class="points">
+            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5-2.5-8-6-8-10a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 11c0 4-3.5 7.5-8 10z"/></svg></div><span data-i18n="nutr.1"></span></li>
+            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><span data-i18n="nutr.2"></span></li>
+            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><span data-i18n="nutr.3"></span></li>
+          </ul>
+        </div>
+        <div class="visual solo reveal">
+          <div class="phone"><img data-shot="14_nutrition" alt="" loading="lazy" width="529" height="1150" /></div>
+          <div class="dish"><img data-dish="nutr" alt="" loading="lazy" /></div>
+        </div>
+      </section>
+
       <!-- Units -->
-      <section class="wrap feature" id="units">
+      <section class="wrap feature flip" id="units">
         <div class="copy reveal">
           <div class="kicker" data-i18n="units.k"></div>
           <h2 data-i18n="units.t"></h2>
@@ -296,7 +314,7 @@
       </section>
 
       <!-- Timers -->
-      <section class="wrap feature flip" id="timers">
+      <section class="wrap feature" id="timers">
         <div class="copy reveal">
           <div class="kicker" data-i18n="timers.k"></div>
           <h2 data-i18n="timers.t"></h2>
@@ -314,7 +332,7 @@
       </section>
 
       <!-- Shopping -->
-      <section class="wrap feature" id="shopping">
+      <section class="wrap feature flip" id="shopping">
         <div class="copy reveal">
           <div class="kicker" data-i18n="shop.k"></div>
           <h2 data-i18n="shop.t"></h2>
@@ -332,7 +350,7 @@
       </section>
 
       <!-- Organise -->
-      <section class="wrap feature flip" id="organise">
+      <section class="wrap feature" id="organise">
         <div class="copy reveal">
           <div class="kicker" data-i18n="org.k"></div>
           <h2 data-i18n="org.t"></h2>
@@ -449,6 +467,12 @@
         "serv.1": "Every ingredient follows the new servings",
         "serv.2": "Your saved recipe stays exactly as it was",
         "serv.3": "Groups like the sauce or the topping stay together",
+        "nutr.k": "Nutrition",
+        "nutr.t": "Nutrition,\n<em>at a glance.</em>",
+        "nutr.p": "See estimated calories and nutrients for one portion of every recipe, worked out from its ingredients, right below the steps.",
+        "nutr.1": "Calories, protein, fat and carbs per portion",
+        "nutr.2": "Sugars, fibre and salt one tap away",
+        "nutr.3": "Based on official food tables from Japan, the US, the UK and Finland",
         "units.k": "Units",
         "units.t": "Cups or grams,\n<em>your call.</em>",
         "units.p": "Read any recipe in the units you cook with, and let the converter handle everything else in the kitchen.",
@@ -469,13 +493,13 @@
         "shop.3": "Plain text anyone can read",
         "org.k": "Your collection",
         "org.t": "Organised\n<em>your way.</em>",
-        "org.p": "Keep every recipe in one calm place, sorted the way you think about food.",
+        "org.p": "Keep every recipe in one calm place: pin your favourites, arrange them your way, and sort by the categories you name.",
         "org.1": "Categories you name yourself",
         "org.2": "Search by title or by any ingredient",
         "org.3": "Works offline, syncs across your devices when you sign in",
-        "ipad.k": "iPhone and iPad",
-        "ipad.t": "Just as good <em>on iPad.</em>",
-        "ipad.p": "Laid out for the larger screen, in any orientation, right next to the chopping board.",
+        "ipad.k": "iPhone, iPad and iPhone Duo",
+        "ipad.t": "At home on <em>every screen.</em>",
+        "ipad.p": "Laid out for iPad in any orientation, and made for iPhone Duo: both screens, with your place kept when you fold or unfold.",
         "langs.k": "Two languages",
         "langs.t": "English and <em>日本語</em>",
         "langs.p": "Every screen in both, including recipes written in Japanese.",
@@ -514,6 +538,12 @@
         "serv.1": "すべての材料が人数に合わせて変わります",
         "serv.2": "保存したレシピはそのまま",
         "serv.3": "たれや☆の調味料などのグループもまとめて",
+        "nutr.k": "栄養",
+        "nutr.t": "栄養の目安も、\n<em>ひと目で。</em>",
+        "nutr.p": "材料から、1人分のカロリーや栄養素の目安を計算。作り方のすぐ下で確認できます。",
+        "nutr.1": "1人分のカロリー・たんぱく質・脂質・炭水化物",
+        "nutr.2": "糖質・食物繊維・食塩相当量もタップで",
+        "nutr.3": "日本・米国・英国・フィンランドの公的な食品成分表をもとに計算",
         "units.k": "単位",
         "units.t": "カップでも、\n<em>グラムでも。</em>",
         "units.p": "ふだん使う単位でどのレシピも読めて、その他の換算は換算ツールにおまかせ。",
@@ -534,13 +564,13 @@
         "shop.3": "誰でも読める普通の文章で",
         "org.k": "コレクション",
         "org.t": "自分だけの\n<em>カテゴリで整理。</em>",
-        "org.p": "すべてのレシピを、自分の考え方に合わせて一か所に。",
+        "org.p": "すべてのレシピを一か所に。お気に入りをピン留めして、好きな順番に並べられます。",
         "org.1": "自分で名前をつけたカテゴリ",
         "org.2": "料理名からも、材料からも探せます",
         "org.3": "オフラインでも使え、サインインすれば端末間で同期",
-        "ipad.k": "iPhoneとiPad",
-        "ipad.t": "iPadでも、<em>ゆったりと。</em>",
-        "ipad.p": "大きな画面に合わせたレイアウト。縦でも横でも、まな板の隣で。",
+        "ipad.k": "iPhone・iPad・iPhone Duo",
+        "ipad.t": "どの画面でも、<em>ゆったりと。</em>",
+        "ipad.p": "iPadではどの向きでも見やすく。iPhone Duoでは両方の画面いっぱいに表示し、開閉しても今の画面が続きます。",
         "langs.k": "二つの言語",
         "langs.t": "日本語と<em>English</em>",
         "langs.p": "すべての画面が両方に対応。日本語で書かれたレシピも読み取れます。",
@@ -563,16 +593,16 @@
 
     // Dish photos per language (the recipes that appear in that language's app screens).
     var DISH = {
-      en: { hero1: "spaghetti-bolognese", hero2: "apple-crumble", serv: "apple-crumble", shop: "lemon-herb-roast-chicken" },
-      ja: { hero1: "nikujaga", hero2: "kabocha-no-nimono", serv: "kabocha-no-nimono", shop: "oyakodon" }
+      en: { hero1: "spaghetti-bolognese", hero2: "apple-crumble", serv: "apple-crumble", nutr: "apple-crumble", shop: "lemon-herb-roast-chicken" },
+      ja: { hero1: "nikujaga", hero2: "kabocha-no-nimono", serv: "kabocha-no-nimono", nutr: "kabocha-no-nimono", shop: "oyakodon" }
     };
     var MARQUEE = ["spaghetti-bolognese", "nikujaga", "sheet-pan-salmon", "tamagoyaki", "greek-salad", "oyakodon",
       "lemon-herb-roast-chicken", "kabocha-no-nimono", "chocolate-chip-cookies", "tori-no-teriyaki", "banana-bread",
       "tonjiru", "apple-crumble", "kyuri-no-asazuke"];
 
     var ALT = {
-      en: { "01_library": "The recipe list", "02_scan_pages": "Two recipe pages captured for scanning", "03_scan_result": "The scanned recipe, ready to save", "04_servings": "A recipe scaled to eight servings", "05_units": "Which cup? The app asks", "06_converter": "The unit converter", "07_timers": "Steps with running timers", "07b_timers_list": "A timer shown on another screen", "08_shopping_list": "The shopping list", "09_categories": "Your own categories", "11_search": "Search by ingredient", "10_dark": "Dark mode", "ipad_01_library": "RecipeTune on iPad" },
-      ja: { "01_library": "レシピ一覧", "02_scan_pages": "読み取り用に撮影した2ページ", "03_scan_result": "読み取ったレシピ", "04_servings": "8人分にしたレシピ", "05_units": "どのカップか確認する画面", "06_converter": "換算ツール", "07_timers": "タイマーが動いている作り方", "07b_timers_list": "ほかの画面に表示されるタイマー", "08_shopping_list": "買い物リスト", "09_categories": "自分のカテゴリ", "11_search": "材料から検索", "10_dark": "ダークモード", "ipad_01_library": "iPad版レシピチューン" }
+      en: { "01_library": "The recipe list", "02_scan_pages": "Two recipe pages captured for scanning", "03_scan_result": "The scanned recipe, ready to save", "04_servings": "A recipe scaled to eight servings", "05_units": "Which cup? The app asks", "06_converter": "The unit converter", "07_timers": "Steps with running timers", "07b_timers_list": "A timer shown on another screen", "08_shopping_list": "The shopping list", "09_categories": "Your own categories", "11_search": "Search by ingredient", "10_dark": "Dark mode", "ipad_01_library": "RecipeTune on iPad", "14_nutrition": "Estimated nutrition for one portion" },
+      ja: { "01_library": "レシピ一覧", "02_scan_pages": "読み取り用に撮影した2ページ", "03_scan_result": "読み取ったレシピ", "04_servings": "8人分にしたレシピ", "05_units": "どのカップか確認する画面", "06_converter": "換算ツール", "07_timers": "タイマーが動いている作り方", "07b_timers_list": "ほかの画面に表示されるタイマー", "08_shopping_list": "買い物リスト", "09_categories": "自分のカテゴリ", "11_search": "材料から検索", "10_dark": "ダークモード", "ipad_01_library": "iPad版レシピチューン", "14_nutrition": "1人分の栄養の目安" }
     };
 
     function apply(lang) {
