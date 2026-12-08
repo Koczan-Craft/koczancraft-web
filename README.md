@@ -30,6 +30,30 @@ koczancraft-web/
 └─ <new-site>/  (future)               → https://<sub>.koczancraft.com
 ```
 
+## Short URLs (`koczancraft.com/<app>`)
+Every site is also served under a path on the brand domain. `koczancraft.com/vercel.json`
+**proxies** (rewrites, so the address bar keeps the short URL) to each subdomain project:
+
+| Short URL (use this everywhere)                     | Served from                                        |
+|-----------------------------------------------------|----------------------------------------------------|
+| `https://www.koczancraft.com/apps/`                 | `apps.koczancraft.com`                             |
+| `https://www.koczancraft.com/apps/privacy`          | `apps.koczancraft.com/privacy.html`                |
+| `https://www.koczancraft.com/recipetune/`           | `recipetune.koczancraft.com`                       |
+| `https://www.koczancraft.com/recipetune/privacy`    | `recipetune.koczancraft.com/privacy.html`          |
+| `https://www.koczancraft.com/mtgdraftcompanion/`    | `mtgdraftcompanion.koczancraft.com`                |
+| `https://www.koczancraft.com/mtgdraftcompanion/privacy` | `mtgdraftcompanion.koczancraft.com/privacy.html` |
+
+- **Subdomains stay live.** Older store listings and shipped binaries point at them, and
+  per-domain files must stay at their root: `app-ads.txt`, `mtgdraftcompanion…/.well-known/assetlinks.json`.
+- **Trailing slash matters.** Pages use relative paths (`icon.png`, `assets/…`), so `/recipetune`
+  redirects to `/recipetune/`. Keep in-page links relative so they work on both hosts.
+- **Cross-site links** use the absolute `https://www.koczancraft.com/<app>/` form, since a page
+  may be viewed on its subdomain. `www` is the primary host (apex redirects to it).
+- **Adding an app:** add a `/<app>` redirect + `/<app>/privacy` and `/<app>/:path*` rewrites
+  to `koczancraft.com/vercel.json`.
+- **Language URLs** (`/en`, `/jp`) must be detected from the *last* path segment, not the
+  start, so they work at `/recipetune/jp` as well.
+
 **Three-tier flow:** the brand home (`koczancraft.com`) has a Leather Craft section + an Apps
 teaser → the Apps teaser links to the **apps hub** (`apps.koczancraft.com`) → each app card in
 the hub links to that app's own landing (e.g. `mtgdraftcompanion.koczancraft.com`).
@@ -66,12 +90,12 @@ web pages live in one place. The app repo's old copy is superseded — edit the 
 - White/premium for the brand home; each app can carry its own theme (the MTG page is dark/gold).
 
 ## Privacy policies
-**Each app owns its own policy, on its own subdomain** — that URL is what its store listing points
-at, and it's the only place that app's data handling is described. Never write one shared policy:
+**Each app owns its own policy, on its own subdomain**, reachable at the short
+`www.koczancraft.com/<app>/privacy` URL — that is what its store listing should point at, and it's the only place that app's data handling is described. Never write one shared policy:
 the apps differ (MTG shares data with your playgroup and uses analytics; RecipeTune shares nothing
 and uses none), and a merged policy would be wrong for both.
 
-`apps.koczancraft.com/privacy.html` is the **index** — one row per app, linking out to each
+`www.koczancraft.com/apps/privacy` is the **index** — one row per app, linking out to each
 policy. Every site's footer links to that one stable URL, so adding an app never means editing
 footers:
 

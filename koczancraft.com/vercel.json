@@ -1,6 +1,20 @@
 {
+  "redirects": [
+    { "source": "/apps", "destination": "/apps/", "permanent": true },
+    { "source": "/recipetune", "destination": "/recipetune/", "permanent": true },
+    { "source": "/mtgdraftcompanion", "destination": "/mtgdraftcompanion/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/en", "destination": "/index.html" },
-    { "source": "/jp", "destination": "/index.html" }
+    { "source": "/jp", "destination": "/index.html" },
+
+    { "source": "/apps/privacy", "destination": "https://apps.koczancraft.com/privacy.html" },
+    { "source": "/apps/:path*", "destination": "https://apps.koczancraft.com/:path*" },
+
+    { "source": "/recipetune/privacy", "destination": "https://recipetune.koczancraft.com/privacy.html" },
+    { "source": "/recipetune/:path*", "destination": "https://recipetune.koczancraft.com/:path*" },
+
+    { "source": "/mtgdraftcompanion/privacy", "destination": "https://mtgdraftcompanion.koczancraft.com/privacy.html" },
+    { "source": "/mtgdraftcompanion/:path*", "destination": "https://mtgdraftcompanion.koczancraft.com/:path*" }
   ]
 }

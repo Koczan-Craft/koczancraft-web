@@ -314,10 +314,10 @@
           <h2 data-i18n="apps.title"></h2>
           <p data-i18n="apps.lead"></p>
         </div>
-        <!-- Real app card → the apps hub (apps.koczancraft.com); 2 placeholder slots match
+        <!-- Real app card → the apps hub (/apps/); 2 placeholder slots match
              the hub's "more on the bench" pattern so the grid grows the same way there. -->
         <div class="app-grid">
-          <a class="app-card" href="https://mtgdraftcompanion.koczancraft.com">
+          <a class="app-card" href="/mtgdraftcompanion/">
             <img class="app-icon" src="assets/mtg-icon.png" alt="MTG Draft Companion app icon" />
             <div>
               <p class="soon-badge" data-i18n="apps.live"></p>
@@ -326,7 +326,7 @@
             </div>
             <span class="app-go" data-i18n="apps.cta"></span>
           </a>
-          <a class="app-card" href="https://recipetune.koczancraft.com">
+          <a class="app-card" href="/recipetune/">
             <img class="app-icon" src="assets/recipetune-icon.png" alt="RecipeTune app icon" />
             <div>
               <p class="soon-badge" data-i18n="apps.soon"></p>
@@ -340,7 +340,7 @@
             <span class="label" data-i18n="apps.soon"></span>
           </div>
         </div>
-        <a class="apps-more" href="https://apps.koczancraft.com">
+        <a class="apps-more" href="/apps/">
           <span data-i18n="apps.more"></span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
@@ -358,10 +358,10 @@
         <div class="foot-right">
           <div class="foot-links">
             <a href="https://www.instagram.com/koczancraft/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://apps.koczancraft.com" data-i18n="nav.apps"></a>
+            <a href="/apps/" data-i18n="nav.apps"></a>
             <!-- One stable link for every app's policy; the index lists them. Cross-origin, so
                  the language rides along in ?lang= (set in applyLang). -->
-            <a id="privacyLink" href="https://apps.koczancraft.com/privacy.html" data-i18n="footer.privacy"></a>
+            <a id="privacyLink" href="/apps/privacy" data-i18n="footer.privacy"></a>
             <a href="mailto:contact@koczancraft.com" data-i18n="footer.contact"></a>
           </div>
           <p class="copyright">© 2026 Koczan Craft · <span data-i18n="footer.tagline"></span></p>
@@ -447,7 +447,7 @@
         b.classList.toggle("active", b.getAttribute("data-setlang") === lang);
       });
       var pl = document.getElementById("privacyLink");
-      if (pl) pl.href = "https://apps.koczancraft.com/privacy.html?lang=" + lang;
+      if (pl) pl.href = "/apps/privacy?lang=" + lang;
       try { localStorage.setItem("lang", lang); } catch (e) {}
     }
     // /en and /jp are shareable, language-pinned URLs (see vercel.json rewrites).

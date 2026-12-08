@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Koczan Craft" />
   <meta property="og:title" content="Privacy Policies | Koczan Craft Apps" />
   <meta property="og:description" content="Each Koczan Craft app has its own privacy policy. Find the one you're looking for." />
-  <meta property="og:url" content="https://apps.koczancraft.com/privacy.html" />
+  <meta property="og:url" content="https://www.koczancraft.com/apps/privacy" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a3a50'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23e0bd84'%3EK%3C/text%3E%3C/svg%3E" />
 
@@ -122,10 +122,10 @@
 
     <div class="wrap">
       <div class="policy-list">
-        <!-- Each app links to its own canonical policy, on its own subdomain — that URL is what
-             the App Store / Play Console listings point at. `data-policy` holds the base URL;
+        <!-- Each app links to its own policy, via its short koczancraft.com/<app>/privacy URL
+             (proxied to the app's subdomain, which still serves it for older store listings). `data-policy` holds the base URL;
              applyLang() appends ?lang= so the language carries across the origin boundary. -->
-        <a class="policy" data-policy="https://mtgdraftcompanion.koczancraft.com/privacy.html">
+        <a class="policy" data-policy="https://www.koczancraft.com/mtgdraftcompanion/privacy">
           <img class="app-icon" src="assets/mtg-icon.png" alt="MTG Draft Companion app icon" />
           <div>
             <h2>MTG Draft Companion</h2>
@@ -134,7 +134,7 @@
           <span class="go" data-i18n="p.read"></span>
         </a>
 
-        <a class="policy" data-policy="https://recipetune.koczancraft.com/privacy.html">
+        <a class="policy" data-policy="https://www.koczancraft.com/recipetune/privacy">
           <img class="app-icon" src="assets/recipetune-icon.png" alt="RecipeTune app icon" />
           <div>
             <h2 data-i18n="p.rtName"></h2>

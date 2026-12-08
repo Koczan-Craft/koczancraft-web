@@ -437,7 +437,7 @@
       <nav>
         <a href="privacy.html" data-i18n="f.privacy"></a>
         <a href="mailto:hello@koczancraft.com" data-i18n="f.contact"></a>
-        <a href="https://apps.koczancraft.com" data-i18n="f.apps"></a>
+        <a href="https://www.koczancraft.com/apps/" data-i18n="f.apps"></a>
       </nav>
     </div>
   </footer>
@@ -629,8 +629,10 @@
     }
 
     function initial() {
-      if (location.pathname.indexOf("/jp") === 0) return "ja";
-      if (location.pathname.indexOf("/en") === 0) return "en";
+      // Last path segment, so /jp works both here and proxied at koczancraft.com/recipetune/jp.
+      var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
+      if (seg === "jp") return "ja";
+      if (seg === "en") return "en";
       try { var s = localStorage.getItem("rt-lang"); if (s === "en" || s === "ja") return s; } catch (e) {}
       return (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
     }
