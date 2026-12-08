@@ -124,7 +124,7 @@
       <div class="policy-list">
         <!-- Each app links to its own policy, via its short koczancraft.com/<app>/privacy URL
              (proxied to the app's subdomain, which still serves it for older store listings). `data-policy` holds the base URL;
-             applyLang() appends ?lang= so the language carries across the origin boundary. -->
+             applyLang() appends /en|/jp so the language carries over. -->
         <a class="policy" data-policy="https://www.koczancraft.com/mtgdraftcompanion/privacy">
           <img class="app-icon" src="assets/mtg-icon.png" alt="MTG Draft Companion app icon" />
           <div>
@@ -196,6 +196,18 @@
       }
     };
 
+    // Language-pinned URLs: <page>/en and <page>/jp (vercel.json rewrites). Read from the LAST
+    // path segment so they work on the subdomain and proxied under www.koczancraft.com/<app>/.
+    function langFromPath() {
+      var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
+      return seg === "jp" ? "ja" : seg === "en" ? "en" : null;
+    }
+    function pinLangInUrl(lang) {
+      var base = location.pathname.replace(/\/+$/, "").replace(/\/(en|jp)$/, "")
+        .replace(/\/index\.html$/, "").replace(/\.html$/, "");
+      var target = base + "/" + (lang === "ja" ? "jp" : "en");
+      if (location.pathname !== target) history.replaceState(null, "", target + location.hash);
+    }
     function applyLang(lang) {
       var dict = I18N[lang] || I18N.en;
       document.documentElement.lang = lang;
@@ -206,23 +218,22 @@
       document.querySelectorAll("[data-setlang]").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-setlang") === lang);
       });
-      // Each policy lives on its own subdomain, so localStorage isn't shared — carry the
-      // language in the URL instead. Every app policy honours ?lang=en|ja.
+      // Carry the language in the URL as <policy>/en|/jp; every app policy reads it.
       document.querySelectorAll("[data-policy]").forEach(function (a) {
-        a.href = a.getAttribute("data-policy") + "?lang=" + lang;
+        a.href = a.getAttribute("data-policy") + "/" + (lang === "ja" ? "jp" : "en");
       });
       try { localStorage.setItem("lang", lang); } catch (e) {}
     }
     document.querySelectorAll("[data-setlang]").forEach(function (b) {
-      b.addEventListener("click", function () { applyLang(b.getAttribute("data-setlang")); });
+      b.addEventListener("click", function () { var l = b.getAttribute("data-setlang"); applyLang(l); pinLangInUrl(l); });
     });
 
     var saved;
     try { saved = localStorage.getItem("lang"); } catch (e) {}
-    // ?lang= wins (e.g. arriving from a store listing), then a saved choice, then the browser.
+    // /en|/jp path wins, then ?lang= (older links), then a saved choice, then the browser.
     var param = new URLSearchParams(location.search).get("lang");
     var forced = (param === "en" || param === "ja") ? param : null;
-    applyLang(forced || saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en"));
+    applyLang(langFromPath() || forced || saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en"));
   </script>
 </body>
 </html>

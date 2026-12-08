@@ -397,7 +397,7 @@
       <div class="foot-links">
         <a href="privacy.html" data-i18n="footer.privacy"></a>
         <a href="#contact" data-i18n="footer.contact"></a>
-        <a href="https://koczancraft.com">Koczan Craft</a>
+        <a href="https://www.koczancraft.com/" data-langbase="https://www.koczancraft.com/">Koczan Craft</a>
       </div>
       <p class="copyright">© 2026 Koczancraft · <span data-i18n="footer.tm"></span></p>
     </div>
@@ -464,6 +464,18 @@
       }
     };
 
+    // Language-pinned URLs: <page>/en and <page>/jp (vercel.json rewrites). Read from the LAST
+    // path segment so they work on the subdomain and proxied under www.koczancraft.com/<app>/.
+    function langFromPath() {
+      var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
+      return seg === "jp" ? "ja" : seg === "en" ? "en" : null;
+    }
+    function pinLangInUrl(lang) {
+      var base = location.pathname.replace(/\/+$/, "").replace(/\/(en|jp)$/, "")
+        .replace(/\/index\.html$/, "").replace(/\.html$/, "");
+      var target = base + "/" + (lang === "ja" ? "jp" : "en");
+      if (location.pathname !== target) history.replaceState(null, "", target + location.hash);
+    }
     function applyLang(lang) {
       var dict = I18N[lang] || I18N.en;
       document.documentElement.lang = lang;
@@ -474,11 +486,15 @@
       document.querySelectorAll("[data-setlang]").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-setlang") === lang);
       });
+      // Cross-site links carry the language as a /en|/jp path.
+      document.querySelectorAll("[data-langbase]").forEach(function (a) {
+        a.href = a.getAttribute("data-langbase") + (lang === "ja" ? "jp" : "en");
+      });
       try { localStorage.setItem("lang", lang); } catch (e) {}
     }
 
     document.querySelectorAll("[data-setlang]").forEach(function (b) {
-      b.addEventListener("click", function () { applyLang(b.getAttribute("data-setlang")); });
+      b.addEventListener("click", function () { var l = b.getAttribute("data-setlang"); applyLang(l); pinLangInUrl(l); });
     });
 
     // Contact form → Web3Forms (emails you directly; inline success, no page reload, no draft).
@@ -523,10 +539,10 @@
         .finally(function () { btn.disabled = false; });
     });
 
-    // initial language: saved → browser → en
+    // initial language: /en|/jp path → saved → browser → en
     var saved;
     try { saved = localStorage.getItem("lang"); } catch (e) {}
-    var initial = saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en");
+    var initial = langFromPath() || saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en");
     applyLang(initial);
   </script>
 </body>

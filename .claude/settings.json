@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "ClaudeInChromeDomain(koczancraft-kv8m6shot-koczan-craft-projects.vercel.app)",
+      "ClaudeInChromeDomain(vercel.com)",
+      "ClaudeInChromeDomain(koczancraft-hrkrvmzym-koczan-craft-projects.vercel.app)"
+    ]
+  }
+}

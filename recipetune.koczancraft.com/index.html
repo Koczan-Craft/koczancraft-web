@@ -437,7 +437,7 @@
       <nav>
         <a href="privacy.html" data-i18n="f.privacy"></a>
         <a href="mailto:hello@koczancraft.com" data-i18n="f.contact"></a>
-        <a href="https://www.koczancraft.com/apps/" data-i18n="f.apps"></a>
+        <a href="https://www.koczancraft.com/apps/" data-langbase="https://www.koczancraft.com/apps/" data-i18n="f.apps"></a>
       </nav>
     </div>
   </footer>
@@ -625,14 +625,27 @@
         b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
       });
       document.title = lang === "ja" ? "レシピチューン：どのレシピも、すぐ作れる" : "RecipeTune: your recipes, ready to cook";
+      // Cross-site links carry the language as a /en|/jp path.
+      document.querySelectorAll("[data-langbase]").forEach(function (a) {
+        a.href = a.getAttribute("data-langbase") + (lang === "ja" ? "jp" : "en");
+      });
       try { localStorage.setItem("rt-lang", lang); } catch (e) {}
     }
 
-    function initial() {
-      // Last path segment, so /jp works both here and proxied at koczancraft.com/recipetune/jp.
+    // Language-pinned URLs: <page>/en and <page>/jp (vercel.json rewrites). Read from the LAST
+    // path segment so they work on the subdomain and proxied under www.koczancraft.com/<app>/.
+    function langFromPath() {
       var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
-      if (seg === "jp") return "ja";
-      if (seg === "en") return "en";
+      return seg === "jp" ? "ja" : seg === "en" ? "en" : null;
+    }
+    function pinLangInUrl(lang) {
+      var base = location.pathname.replace(/\/+$/, "").replace(/\/(en|jp)$/, "")
+        .replace(/\/index\.html$/, "").replace(/\.html$/, "");
+      var target = base + "/" + (lang === "ja" ? "jp" : "en");
+      if (location.pathname !== target) history.replaceState(null, "", target + location.hash);
+    }
+    function initial() {
+      var p = langFromPath(); if (p) return p;
       try { var s = localStorage.getItem("rt-lang"); if (s === "en" || s === "ja") return s; } catch (e) {}
       return (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
     }
@@ -652,7 +665,7 @@
     document.querySelectorAll(".reveal").forEach(function (el) { io ? io.observe(el) : el.classList.add("in"); });
 
     document.querySelectorAll(".lang button").forEach(function (b) {
-      b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
+      b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); apply(l); pinLangInUrl(l); });
     });
     apply(initial());
   </script>

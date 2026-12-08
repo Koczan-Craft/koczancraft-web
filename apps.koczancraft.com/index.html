@@ -168,7 +168,7 @@
     </div>
 
     <div class="wrap app-list">
-      <a class="featured" data-category="games" href="https://www.koczancraft.com/mtgdraftcompanion/">
+      <a class="featured" data-category="games" href="https://www.koczancraft.com/mtgdraftcompanion/" data-langbase="https://www.koczancraft.com/mtgdraftcompanion/">
         <img class="app-icon" src="assets/mtg-icon.png" alt="MTG Draft Companion app icon" />
         <div>
           <p class="badge"><span data-i18n="hub.featured"></span> · <span data-i18n="apps.live"></span></p>
@@ -177,7 +177,7 @@
         </div>
         <span class="go" data-i18n="hub.learn"></span>
       </a>
-      <a class="featured" data-category="tools" href="https://www.koczancraft.com/recipetune/">
+      <a class="featured" data-category="tools" href="https://www.koczancraft.com/recipetune/" data-langbase="https://www.koczancraft.com/recipetune/">
         <img class="app-icon" src="assets/recipetune-icon.png" alt="RecipeTune app icon" />
         <div>
           <p class="badge"><span data-i18n="hub.bench"></span> · <span data-i18n="apps.soon"></span></p>
@@ -272,6 +272,18 @@
       }
     };
 
+    // Language-pinned URLs: <page>/en and <page>/jp (vercel.json rewrites). Read from the LAST
+    // path segment so they work on the subdomain and proxied under www.koczancraft.com/<app>/.
+    function langFromPath() {
+      var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
+      return seg === "jp" ? "ja" : seg === "en" ? "en" : null;
+    }
+    function pinLangInUrl(lang) {
+      var base = location.pathname.replace(/\/+$/, "").replace(/\/(en|jp)$/, "")
+        .replace(/\/index\.html$/, "").replace(/\.html$/, "");
+      var target = base + "/" + (lang === "ja" ? "jp" : "en");
+      if (location.pathname !== target) history.replaceState(null, "", target + location.hash);
+    }
     function applyLang(lang) {
       var dict = I18N[lang] || I18N.en;
       document.documentElement.lang = lang;
@@ -282,10 +294,14 @@
       document.querySelectorAll("[data-setlang]").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-setlang") === lang);
       });
+      // Cross-site links carry the language as a /en|/jp path.
+      document.querySelectorAll("[data-langbase]").forEach(function (a) {
+        a.href = a.getAttribute("data-langbase") + (lang === "ja" ? "jp" : "en");
+      });
       try { localStorage.setItem("lang", lang); } catch (e) {}
     }
     document.querySelectorAll("[data-setlang]").forEach(function (b) {
-      b.addEventListener("click", function () { applyLang(b.getAttribute("data-setlang")); });
+      b.addEventListener("click", function () { var l = b.getAttribute("data-setlang"); applyLang(l); pinLangInUrl(l); });
     });
 
     // Category filter — shows/hides app cards by data-category; "all" always shows everything.
@@ -311,7 +327,7 @@
 
     var saved;
     try { saved = localStorage.getItem("lang"); } catch (e) {}
-    var initial = saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en");
+    var initial = langFromPath() || saved || ((navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en");
     applyLang(initial);
   </script>
 </body>

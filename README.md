@@ -51,8 +51,13 @@ Every site is also served under a path on the brand domain. `koczancraft.com/ver
   may be viewed on its subdomain. `www` is the primary host (apex redirects to it).
 - **Adding an app:** add a `/<app>` redirect + `/<app>/privacy` and `/<app>/:path*` rewrites
   to `koczancraft.com/vercel.json`.
-- **Language URLs** (`/en`, `/jp`) must be detected from the *last* path segment, not the
-  start, so they work at `/recipetune/jp` as well.
+- **Language URLs:** every page takes a trailing `/en` or `/jp` that opens it in that language,
+  e.g. `/recipetune/jp`, `/recipetune/privacy/jp`, `/apps/privacy/en`. Each subdomain's
+  `vercel.json` maps `/en`, `/jp`, `/privacy`, `/privacy/en|jp` (and `/privacy/<asset>` → `/<asset>`
+  so relative paths resolve). Pages read the language from the *last* path segment
+  (`langFromPath()`), which wins over `?lang=` (still honoured for older links), saved choice and
+  browser. The EN/日本語 toggle rewrites the URL to the pinned form (`pinLangInUrl()`), and
+  cross-site links tagged `data-langbase` get `/en|/jp` appended, so the language carries over.
 
 **Three-tier flow:** the brand home (`koczancraft.com`) has a Leather Craft section + an Apps
 teaser → the Apps teaser links to the **apps hub** (`apps.koczancraft.com`) → each app card in
@@ -106,9 +111,9 @@ apps hub         ─┼─→ apps.koczancraft.com/privacy.html ─┬─→ mtg
 ```
 
 **Adding an app:** add one `<a class="policy" data-policy="…">` block to the index, and write that
-app's own `privacy.html`. Nothing else changes. The index appends `?lang=en|ja` to each outbound
-link, so the language carries across the origin boundary — every app policy must honour that param
-(they all read it in `applyLang()`).
+app's own `privacy.html`. Nothing else changes. The index appends `/en|/jp` to each outbound
+link, so the language carries over — every app policy reads it via `langFromPath()` (and still
+honours the older `?lang=en|ja`).
 
 **Keeping a policy true:** a policy describes what that app's *shipped binary* does. When an app's
 ads/analytics/data handling changes, update its `privacy.html` in the same change — and remember

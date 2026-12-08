@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/en", "destination": "/index.html" },
+    { "source": "/jp", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/privacy/en", "destination": "/privacy.html" },
+    { "source": "/privacy/jp", "destination": "/privacy.html" },
+    { "source": "/privacy/:path*", "destination": "/:path*" }
+  ]
+}
