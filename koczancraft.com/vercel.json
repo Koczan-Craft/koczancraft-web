@@ -8,12 +8,15 @@
     { "source": "/en", "destination": "/index.html" },
     { "source": "/jp", "destination": "/index.html" },
 
+    { "source": "/apps/", "destination": "https://apps.koczancraft.com/index.html" },
     { "source": "/apps/privacy", "destination": "https://apps.koczancraft.com/privacy.html" },
     { "source": "/apps/:path*", "destination": "https://apps.koczancraft.com/:path*" },
 
+    { "source": "/recipetune/", "destination": "https://recipetune.koczancraft.com/index.html" },
     { "source": "/recipetune/privacy", "destination": "https://recipetune.koczancraft.com/privacy.html" },
     { "source": "/recipetune/:path*", "destination": "https://recipetune.koczancraft.com/:path*" },
 
+    { "source": "/mtgdraftcompanion/", "destination": "https://mtgdraftcompanion.koczancraft.com/index.html" },
     { "source": "/mtgdraftcompanion/privacy", "destination": "https://mtgdraftcompanion.koczancraft.com/privacy.html" },
     { "source": "/mtgdraftcompanion/:path*", "destination": "https://mtgdraftcompanion.koczancraft.com/:path*" }
   ]
