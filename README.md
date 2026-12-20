@@ -119,3 +119,7 @@ honours the older `?lang=en|ja`).
 ads/analytics/data handling changes, update its `privacy.html` in the same change — and remember
 the store data-safety / privacy-label forms must match the binary too (those cannot over-disclose,
 even where a policy safely could).
+
+## Development workflow
+
+[AGENTS.md](AGENTS.md) defines the implementation and review roles by date, plus checks before pushing. Claude Code imports it through CLAUDE.md.
