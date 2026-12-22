@@ -1,0 +1,45 @@
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#151517;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}body>header,main,footer{width:min(1120px,89%);margin:auto}
+header,nav,footer,.brand,.set,.hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:25px 0;border-bottom:1px solid #ccc}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}nav a,.brand{text-decoration:none;font-weight:600;font-size:14px}nav a{padding:10px 0;color:#656565}a[aria-current]{color:black;text-decoration:underline}img{border-radius:23%;border:1px solid #ddd}
+.hero{padding:76px 0;gap:6%}.intro{flex:1}.badge,small{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.badge{display:inline-block;border:1px solid;padding:7px 14px;border-radius:24px}h1{font-size:clamp(52px,7vw,102px);letter-spacing:-.075em;line-height:.96;margin:32px 0}.intro p{font-size:clamp(20px,2vw,28px);max-width:24em;line-height:1.35;letter-spacing:-.025em}
+.preview{width:44%;background:#171719;color:#fafafa;padding:42px;border-radius:36px;box-shadow:0 24px 46px -35px #0008}.preview img{display:block;margin-bottom:42px}.preview h2{margin:4px 0 22px;letter-spacing:-.04em}.preview small{color:#ccc}.set{padding:12px 0;border-top:1px solid #444;font-variant-numeric:tabular-nums}.set:last-child{background:#f7f6f2;color:#111;border-radius:16px;padding:16px;margin-top:24px}.time{font-size:28px;letter-spacing:-.04em}
+p{color:#48484c}footer{border-top:1px solid #ccc;border-bottom:none;flex-wrap:wrap;font-size:14px}.policy{max-width:720px;padding:42px 0}.policy h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.04em;line-height:1.1}.policy h2{margin:32px 0 0;font-size:22px}
+@media(max-width:780px){.hero{display:block}.hero{padding:38px 0}.preview{width:100%;padding:26px;margin-top:36px}nav,.brand{gap:9px}.brand{font-size:13px}h1{font-size:15vw}header{gap:6px}.preview img{margin-bottom:22px}}
+.jump{display:inline-block;font-weight:600;padding:10px 0;text-underline-offset:6px}
+.story,.questions{padding:64px 0;border-top:1px solid #ccc}
+.story h2,.questions h2,.listen h2{font-size:clamp(32px,4vw,54px);letter-spacing:-.055em;line-height:1.09;margin:14px 0 36px;text-wrap:balance}
+.steps,.questions,.listen,.log,.log dl{display:grid;gap:32px;align-items:start}
+.steps{grid-template-columns:repeat(3,1fr)}
+.steps article{border-top:2px solid;padding-top:18px}
+.steps h3{font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:10px 0}
+.steps p,.listen p{margin:0}
+.log{grid-template-columns:1fr 2fr;align-items:center;background:#eae9e4;border-radius:22px;padding:28px;margin-top:36px}
+.log dl{grid-template-columns:1fr 1fr 1.45fr;margin:0}
+.log dt{font-size:14px;color:#555}
+.log dd{margin:4px 0 0;font-weight:600}
+.listen{grid-template-columns:1.4fr 1fr;align-items:center;gap:8%;padding:5%;border-radius:32px;background:#171719;color:white}
+.listen h2{margin-bottom:18px}
+.listen p{color:#d8d8dc}
+.samples{display:grid;gap:14px}
+.samples a{display:flex;align-items:center;gap:14px;border-radius:16px;padding:16px;background:#f7f6f2;color:#151517;font-size:19px;font-weight:600;text-decoration:none}
+.samples span{display:grid;place-items:center;border-radius:50%;background:#171719;color:white;width:40px;height:40px;font-size:14px}
+.samples a:hover,.samples a.playing{background:#d3d2ce}
+.samples a:focus-visible{outline:3px solid white;outline-offset:4px}
+.questions{grid-template-columns:1fr 1.6fr;border:0}
+.questions h2{margin:12px 0}
+details{border-bottom:1px solid #ccc}
+summary{display:flex;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:19px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+"}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 24px}
+@media(max-width:780px){
+ .story,.questions{padding:40px 0}
+ .listen,.steps,.log,.questions{grid-template-columns:1fr;gap:24px}
+ .listen{padding:26px;border-radius:24px}
+ .log{padding:22px;gap:14px}
+ .log dl{grid-template-columns:1fr 1fr;gap:14px}
+ .log dl div:last-child{grid-column:1/-1}
+ .questions{gap:6px}
+ .steps article{padding-top:10px}
+}

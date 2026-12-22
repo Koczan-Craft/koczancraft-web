@@ -1,10 +1,19 @@
 {
   "redirects": [
+    { "source": "/notagymapp/privacy/", "destination": "/notagymapp/privacy", "permanent": true },
+    { "source": "/notagymapp/:lang(en|jp|pl)/", "destination": "/notagymapp/:lang", "permanent": true },
+    { "source": "/notagymapp/privacy/:lang(en|jp|pl)/", "destination": "/notagymapp/privacy/:lang", "permanent": true },
+    { "source": "/notagymapp", "destination": "/notagymapp/", "permanent": true },
     { "source": "/apps", "destination": "/apps/", "permanent": true },
     { "source": "/recipetune", "destination": "/recipetune/", "permanent": true },
     { "source": "/mtgdraftcompanion", "destination": "/mtgdraftcompanion/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/notagymapp/", "destination": "/notagymapp/en.html" },
+    { "source": "/notagymapp/privacy", "destination": "/notagymapp/privacy-en.html" },
+    { "source": "/notagymapp/:lang(en|jp|pl)", "destination": "/notagymapp/:lang.html" },
+    { "source": "/notagymapp/privacy/:lang(en|jp|pl)", "destination": "/notagymapp/privacy-:lang.html" },
+
     { "source": "/en", "destination": "/index.html" },
     { "source": "/jp", "destination": "/index.html" },
 
