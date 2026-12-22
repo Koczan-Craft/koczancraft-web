@@ -1,5 +1,8 @@
 {
   "redirects": [
+    { "source": "/bodyalbum/:lang(en|jp|pl)/", "destination": "/bodyalbum/:lang", "permanent": true },
+    { "source": "/bodyalbum/:page(privacy|support)/", "destination": "/bodyalbum/:page", "permanent": true },
+    { "source": "/bodyalbum/:page(privacy|support)/:lang(en|jp|pl)/", "destination": "/bodyalbum/:page/:lang", "permanent": true },
     { "source": "/notagymapp/privacy/", "destination": "/notagymapp/privacy", "permanent": true },
     { "source": "/notagymapp/:lang(en|jp|pl)/", "destination": "/notagymapp/:lang", "permanent": true },
     { "source": "/notagymapp/privacy/:lang(en|jp|pl)/", "destination": "/notagymapp/privacy/:lang", "permanent": true },
@@ -9,6 +12,13 @@
     { "source": "/mtgdraftcompanion", "destination": "/mtgdraftcompanion/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/bodyalbum", "destination": "/bodyalbum/en.html" },
+    { "source": "/bodyalbum/", "destination": "/bodyalbum/en.html" },
+    { "source": "/bodyalbum/:lang(en|jp|pl)", "destination": "/bodyalbum/:lang.html" },
+    { "source": "/bodyalbum/privacy", "destination": "/bodyalbum/privacy-en.html" },
+    { "source": "/bodyalbum/privacy/:lang(en|jp|pl)", "destination": "/bodyalbum/privacy-:lang.html" },
+    { "source": "/bodyalbum/support", "destination": "/bodyalbum/support-en.html" },
+    { "source": "/bodyalbum/support/:lang(en|jp|pl)", "destination": "/bodyalbum/support-:lang.html" },
     { "source": "/notagymapp/", "destination": "/notagymapp/en.html" },
     { "source": "/notagymapp/privacy", "destination": "/notagymapp/privacy-en.html" },
     { "source": "/notagymapp/:lang(en|jp|pl)", "destination": "/notagymapp/:lang.html" },
