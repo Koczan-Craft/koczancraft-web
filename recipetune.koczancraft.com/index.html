@@ -3,671 +3,267 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RecipeTune: your recipes, ready to cook</title>
+  <title>RecipeTune — From screenshot to supper</title>
   <meta name="description" content="RecipeTune turns a screenshot or photo of any recipe into a clean recipe you can cook from, sized for however many people are eating. Now on the App Store." />
   <meta property="og:title" content="RecipeTune" />
-  <meta property="og:description" content="Your recipes, ready to cook. Scan screenshots, cook for any number of people, in the units you use." />
+  <meta property="og:description" content="Share up to 10 photos to save a recipe, scale it to what you have and mark your place as you cook." />
   <meta property="og:image" content="https://recipetune.koczancraft.com/assets/dishes/spaghetti-bolognese.jpg" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FFFFFF;
-      --warm: #FBF8F5;
-      --subtle: #F6F6F4;
-      --ink: #1A1A1A;
-      --ink-2: #6B6B6B;
-      --line: #EDEDED;
-      --accent: #F0674A;
-      --accent-tint: #FCEBE7;
-      --dark: #121212;
-      --dark-2: #1E1E1E;
-      --shadow-lg: 0 30px 60px -20px rgba(40, 20, 10, 0.25), 0 12px 32px rgba(0, 0, 0, 0.08);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.10);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
-      font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    html[lang="ja"] body { font-family: "Noto Sans JP", "Inter", system-ui, sans-serif; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
-    em { font-style: normal; color: var(--accent); }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-    section { scroll-margin-top: 80px; position: relative; }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.82);
-      backdrop-filter: saturate(170%) blur(14px); -webkit-backdrop-filter: saturate(170%) blur(14px);
-      border-bottom: 1px solid rgba(0,0,0,.05);
-    }
-    header .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-    header nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; color: var(--ink-2); }
-    header nav a { text-decoration: none; transition: color .2s; }
-    header nav a:hover { color: var(--ink); }
-    .lang { display: flex; background: var(--subtle); border-radius: 999px; padding: 3px; }
-    .lang button { border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-2); padding: 6px 13px; border-radius: 999px; cursor: pointer; }
-    .lang button[aria-pressed="true"] { background: #fff; color: var(--accent); box-shadow: 0 2px 8px rgba(0,0,0,.07); }
-
-    /* Shared bits */
-    .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); background: var(--accent-tint); padding: 7px 15px; border-radius: 999px; }
-    .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .35; } }
-    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    html[lang="ja"] .kicker { letter-spacing: .04em; }
-    h1, h2 { letter-spacing: -0.025em; margin: 0; }
-    html[lang="ja"] h1, html[lang="ja"] h2 { letter-spacing: 0; }
-    .store { display: inline-flex; align-items: center; gap: 12px; padding: 15px 26px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.18); text-decoration: none; }
-    .store svg { width: 22px; height: 22px; fill: #fff; }
-    .note { font-size: 14px; color: var(--ink-2); margin-top: 14px; }
-
-    .phone { position: relative; width: 280px; border-radius: 50px; padding: 11px; background: linear-gradient(145deg, #2a2a2a, #0c0c0c); box-shadow: var(--shadow-lg); }
-    .phone::after { content: ""; position: absolute; inset: 0; border-radius: 50px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08); pointer-events: none; }
-    .phone img { width: 100%; height: auto; border-radius: 40px; background: var(--subtle); }
-    .dish { position: absolute; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--subtle); }
-    .dish img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Hero */
-    .hero { background: radial-gradient(1200px 600px at 85% 20%, #FDEDE7 0%, rgba(253,237,231,0) 60%), var(--warm); overflow: hidden; }
-    .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; min-height: 720px; padding-top: 40px; padding-bottom: 40px; }
-    .hero h1 { font-size: 72px; line-height: 1.02; font-weight: 800; margin: 24px 0 22px; white-space: pre-line; }
-    html[lang="ja"] .hero h1 { font-size: 56px; line-height: 1.2; font-weight: 900; }
-    .hero .sub { font-size: 20px; color: var(--ink-2); margin: 0 0 34px; max-width: 30em; }
-    /* Dishes sit behind the phone and peek out: the app is never covered. */
-    .hero-visual { position: relative; height: 740px; }
-    .hero-visual .phone { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(2deg); z-index: 3; width: 290px; }
-    .hero-visual .d1 { width: 260px; height: 260px; left: -4%; top: 70px; transform: rotate(-8deg); z-index: 1; }
-    .hero-visual .d2 { width: 250px; height: 250px; right: -6%; bottom: 70px; transform: rotate(7deg); z-index: 1; }
-
-    /* Dish marquee */
-    .marquee { overflow: hidden; background: var(--warm); padding: 8px 0 72px; }
-    .marquee .track { display: flex; gap: 20px; width: max-content; animation: slide 60s linear infinite; }
-    .marquee img { width: 220px; height: 160px; object-fit: cover; border-radius: 22px; box-shadow: 0 8px 24px rgba(40,20,10,.10); }
-    @keyframes slide { to { transform: translateX(-50%); } }
-
-    /* Feature rows */
-    .features { padding: 40px 0 20px; }
-    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 90px 24px; }
-    .feature.flip .copy { order: 2; }
-    .feature h2 { font-size: 52px; line-height: 1.06; font-weight: 800; margin: 14px 0 20px; white-space: pre-line; }
-    html[lang="ja"] .feature h2 { font-size: 40px; line-height: 1.3; font-weight: 900; }
-    .feature p { font-size: 19px; color: var(--ink-2); margin: 0 0 26px; max-width: 30em; }
-    .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-    .points li { display: flex; align-items: flex-start; gap: 14px; font-size: 16px; }
-    .points .ic { flex: 0 0 36px; height: 36px; border-radius: 12px; background: var(--accent-tint); display: grid; place-items: center; }
-    .points .ic svg { width: 19px; height: 19px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .points span { padding-top: 6px; }
-    .visual { position: relative; height: 600px; }
-    .visual::before { content: ""; position: absolute; inset: 8% 4%; border-radius: 48px; background: var(--warm); z-index: 0; }
-    .visual .phone { position: absolute; z-index: 2; }
-    .visual.two .p1 { left: 6%; top: 50%; transform: translateY(-54%) rotate(-3deg); width: 260px; }
-    .visual.two .p2 { right: 6%; top: 50%; transform: translateY(-44%) rotate(3deg); width: 260px; z-index: 3; }
-    .visual.solo .phone { left: 50%; top: 50%; transform: translate(-72%, -50%); width: 290px; }
-    .visual.solo .dish { width: 290px; height: 290px; right: 0; top: 90px; z-index: 1; transform: rotate(6deg); }
-
-    /* Bands */
-    .band { padding: 110px 0; background: var(--warm); overflow: hidden; }
-    .band .head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
-    .band h2 { font-size: 52px; line-height: 1.08; font-weight: 800; margin: 14px 0 16px; }
-    html[lang="ja"] .band h2 { font-size: 40px; line-height: 1.3; font-weight: 900; }
-    .band .head p { font-size: 19px; color: var(--ink-2); margin: 0; }
-    .ipad { max-width: 860px; margin: 0 auto; border-radius: 40px; padding: 16px; background: linear-gradient(145deg, #2a2a2a, #0c0c0c); box-shadow: var(--shadow-lg); }
-    .ipad img { width: 100%; height: auto; border-radius: 26px; }
-    .ipad-frame { aspect-ratio: 2064 / 1376; overflow: hidden; border-radius: 26px; background: var(--subtle); }
-    .ipad-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; }
-    .langs { display: flex; justify-content: center; gap: 36px; }
-    .langs figure { margin: 0; text-align: center; }
-    .langs figcaption { margin-top: 18px; font-weight: 600; color: var(--ink-2); }
-    .langs .phone { width: 270px; }
-    .langs figure:nth-child(1) .phone { transform: rotate(-2.5deg); }
-    .langs figure:nth-child(2) .phone { transform: rotate(2.5deg); margin-top: 40px; }
-
-    /* Premium (dark) */
-    .premium { background: var(--dark); color: #F4F4F4; padding: 120px 0; overflow: hidden; }
-    .premium .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-    .premium h2 { font-size: 56px; line-height: 1.05; font-weight: 800; margin: 14px 0 20px; white-space: pre-line; }
-    html[lang="ja"] .premium h2 { font-size: 42px; line-height: 1.3; font-weight: 900; }
-    .premium p.lead { color: #B0B0B0; font-size: 19px; margin: 0 0 36px; }
-    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .plan { border-radius: 26px; padding: 28px; background: var(--dark-2); border: 1px solid #2C2C2C; }
-    .plan.hi { background: linear-gradient(160deg, #2a1c18, #1E1E1E 60%); border-color: rgba(240,103,74,.45); }
-    .plan h3 { margin: 0 0 4px; font-size: 22px; }
-    .plan.hi h3 { color: var(--accent); }
-    .plan .price { color: #B0B0B0; font-size: 15px; margin-bottom: 18px; }
-    .plan ul { margin: 0; padding-left: 18px; color: #D0D0D0; font-size: 15px; }
-    .plan li { margin-bottom: 7px; }
-    .premium .phone { margin: 0 auto; width: 290px; transform: rotate(3deg); box-shadow: 0 40px 80px -20px rgba(240,103,74,.25), 0 20px 50px rgba(0,0,0,.6); }
-
-    /* CTA + footer */
-    .cta { text-align: center; padding: 110px 24px 120px; background: radial-gradient(900px 400px at 50% 0%, #FDEDE7, rgba(253,237,231,0) 70%); }
-    .cta img.icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow-md); margin: 0 auto 26px; }
-    .cta h2 { font-size: 48px; font-weight: 800; margin-bottom: 14px; }
-    html[lang="ja"] .cta h2 { font-size: 36px; font-weight: 900; }
-    .cta p { color: var(--ink-2); font-size: 19px; margin: 0 0 30px; }
-    footer { border-top: 1px solid var(--line); padding: 30px 24px; font-size: 14px; color: var(--ink-2); }
-    footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-    footer nav { margin-left: auto; display: flex; gap: 22px; }
-
-    /* Scroll reveal */
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .marquee .track, .pill::before { animation: none; }
-    }
-
-    @media (max-width: 920px) {
-      header nav { display: none; }
-      .lang { margin-left: auto; }
-      .hero .wrap, .feature, .premium .wrap { grid-template-columns: 1fr; gap: 48px; }
-      .hero .wrap { min-height: 0; padding-top: 56px; }
-      .hero h1 { font-size: 46px; }
-      html[lang="ja"] .hero h1 { font-size: 36px; }
-      .hero-visual { height: 600px; }
-      .hero-visual .phone { width: 250px; }
-      .hero-visual .d1 { width: 170px; height: 170px; left: 0; top: 40px; }
-      .hero-visual .d2 { width: 160px; height: 160px; right: 0; bottom: 40px; }
-      .feature { padding: 64px 24px; }
-      .feature.flip .copy { order: 0; }
-      .feature h2, .band h2 { font-size: 36px; }
-      html[lang="ja"] .feature h2, html[lang="ja"] .band h2 { font-size: 28px; }
-      .premium h2 { font-size: 38px; }
-      html[lang="ja"] .premium h2 { font-size: 30px; }
-      .visual { height: 520px; }
-      .visual.two .p1, .visual.two .p2 { width: 200px; }
-      .visual.two .p1 { left: 2%; } .visual.two .p2 { right: 2%; }
-      .visual.solo .phone { width: 230px; transform: translate(-70%, -50%); }
-      .visual.solo .dish { width: 190px; height: 190px; top: 70px; }
-      .langs { gap: 16px; }
-      .langs .phone { width: 45vw; max-width: 240px; }
-      .plans { grid-template-columns: 1fr; }
-      .cta h2 { font-size: 34px; }
-    }
-    @media (max-width: 420px) {
-      .visual.two .p1, .visual.two .p2 { width: 170px; }
-      .visual { height: 440px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="#top"><img src="icon.png" alt="" /><span data-i18n="name"></span></a>
-      <nav>
-        <a href="#scan" data-i18n="nav.features"></a>
-        <a href="#ipad" data-i18n="nav.devices"></a>
-        <a href="#premium" data-i18n="nav.pricing"></a>
-      </nav>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="ja">日本語</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="reveal">
-          <span class="pill" data-i18n="hero.badge"></span>
-          <h1 data-i18n="hero.title"></h1>
-          <p class="sub" data-i18n="hero.sub"></p>
-          <a class="store" href="https://apps.apple.com/app/id6808509553" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
-            <span data-i18n="hero.store"></span>
-          </a>
-          <div class="note" data-i18n="hero.note"></div>
-        </div>
-        <div class="hero-visual reveal">
-          <div class="dish d1"><img data-dish="hero1" alt="" /></div>
-          <div class="phone"><img data-shot="01_library" alt="" width="529" height="1150" /></div>
-          <div class="dish d2"><img data-dish="hero2" alt="" /></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
-
-    <div class="features">
-      <!-- Scan -->
-      <section class="wrap feature" id="scan">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="scan.k"></div>
-          <h2 data-i18n="scan.t"></h2>
-          <p data-i18n="scan.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><span data-i18n="scan.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8a2 2 0 012 2v12a2 2 0 01-2 2H8"/><path d="M4 8h8a2 2 0 012 2v10H6a2 2 0 01-2-2z"/></svg></div><span data-i18n="scan.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><span data-i18n="scan.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual two reveal">
-          <div class="phone p1"><img data-shot="02_scan_pages" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="phone p2"><img data-shot="03_scan_result" alt="" loading="lazy" width="529" height="1150" /></div>
-        </div>
-      </section>
-
-      <!-- Servings -->
-      <section class="wrap feature flip" id="servings">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="serv.k"></div>
-          <h2 data-i18n="serv.t"></h2>
-          <p data-i18n="serv.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0121 19"/></svg></div><span data-i18n="serv.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><span data-i18n="serv.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg></div><span data-i18n="serv.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual solo reveal">
-          <div class="phone"><img data-shot="04_servings" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="dish"><img data-dish="serv" alt="" loading="lazy" /></div>
-        </div>
-      </section>
-
-      <!-- Nutrition (1.1.0) -->
-      <section class="wrap feature" id="nutrition">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="nutr.k"></div>
-          <h2 data-i18n="nutr.t"></h2>
-          <p data-i18n="nutr.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4.5-2.5-8-6-8-10a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 11c0 4-3.5 7.5-8 10z"/></svg></div><span data-i18n="nutr.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><span data-i18n="nutr.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2z"/><path d="M8 7h6M8 11h6"/></svg></div><span data-i18n="nutr.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual solo reveal">
-          <div class="phone"><img data-shot="14_nutrition" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="dish"><img data-dish="nutr" alt="" loading="lazy" /></div>
-        </div>
-      </section>
-
-      <!-- Units -->
-      <section class="wrap feature flip" id="units">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="units.k"></div>
-          <h2 data-i18n="units.t"></h2>
-          <p data-i18n="units.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1 18H7z"/><path d="M6.5 9h11"/></svg></div><span data-i18n="units.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg></div><span data-i18n="units.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></div><span data-i18n="units.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual two reveal">
-          <div class="phone p1"><img data-shot="05_units" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="phone p2"><img data-shot="06_converter" alt="" loading="lazy" width="529" height="1150" /></div>
-        </div>
-      </section>
-
-      <!-- Timers -->
-      <section class="wrap feature" id="timers">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="timers.k"></div>
-          <h2 data-i18n="timers.t"></h2>
-          <p data-i18n="timers.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><span data-i18n="timers.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div><span data-i18n="timers.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1015.5-6.2L21 3v6h-6"/></svg></div><span data-i18n="timers.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual two reveal">
-          <div class="phone p1"><img data-shot="07_timers" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="phone p2"><img data-shot="07b_timers_list" alt="" loading="lazy" width="529" height="1150" /></div>
-        </div>
-      </section>
-
-      <!-- Shopping -->
-      <section class="wrap feature flip" id="shopping">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="shop.k"></div>
-          <h2 data-i18n="shop.t"></h2>
-          <p data-i18n="shop.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10l2 2 4-4M8 16h8"/></svg></div><span data-i18n="shop.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg></div><span data-i18n="shop.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><span data-i18n="shop.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual solo reveal">
-          <div class="phone"><img data-shot="08_shopping_list" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="dish"><img data-dish="shop" alt="" loading="lazy" /></div>
-        </div>
-      </section>
-
-      <!-- Organise -->
-      <section class="wrap feature" id="organise">
-        <div class="copy reveal">
-          <div class="kicker" data-i18n="org.k"></div>
-          <h2 data-i18n="org.t"></h2>
-          <p data-i18n="org.p"></p>
-          <ul class="points">
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><span data-i18n="org.1"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><span data-i18n="org.2"></span></li>
-            <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 000-9h-1.3A7 7 0 104 16.3"/><path d="M12 12v9M9 18l3 3 3-3"/></svg></div><span data-i18n="org.3"></span></li>
-          </ul>
-        </div>
-        <div class="visual two reveal">
-          <div class="phone p1"><img data-shot="09_categories" alt="" loading="lazy" width="529" height="1150" /></div>
-          <div class="phone p2"><img data-shot="11_search" alt="" loading="lazy" width="529" height="1150" /></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- iPad -->
-    <section class="band" id="ipad">
-      <div class="wrap">
-        <div class="head reveal">
-          <div class="kicker" data-i18n="ipad.k"></div>
-          <h2 data-i18n="ipad.t"></h2>
-          <p data-i18n="ipad.p"></p>
-        </div>
-        <div class="ipad reveal"><div class="ipad-frame"><img data-shot="ipad_01_library" alt="" loading="lazy" /></div></div>
-      </div>
-    </section>
-
-    <!-- Two languages -->
-    <section class="band" style="background:#fff">
-      <div class="wrap">
-        <div class="head reveal">
-          <div class="kicker" data-i18n="langs.k"></div>
-          <h2 data-i18n="langs.t"></h2>
-          <p data-i18n="langs.p"></p>
-        </div>
-        <div class="langs reveal">
-          <figure><div class="phone"><img src="assets/screens/en/04_servings.jpg" alt="RecipeTune in English" loading="lazy" width="529" height="1150" /></div><figcaption>English</figcaption></figure>
-          <figure><div class="phone"><img src="assets/screens/ja/04_servings.jpg" alt="日本語のレシピチューン" loading="lazy" width="529" height="1150" /></div><figcaption>日本語</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Premium -->
-    <section class="premium" id="premium">
-      <div class="wrap">
-        <div class="reveal">
-          <div class="kicker" data-i18n="prem.k"></div>
-          <h2 data-i18n="prem.t"></h2>
-          <p class="lead" data-i18n="prem.p"></p>
-          <div class="plans">
-            <div class="plan">
-              <h3 data-i18n="free.t"></h3>
-              <div class="price" data-i18n="free.price"></div>
-              <ul><li data-i18n="free.1"></li><li data-i18n="free.2"></li><li data-i18n="free.3"></li></ul>
-            </div>
-            <div class="plan hi">
-              <h3 data-i18n="pro.t"></h3>
-              <div class="price" data-i18n="pro.price"></div>
-              <ul><li data-i18n="pro.1"></li><li data-i18n="pro.2"></li><li data-i18n="pro.3"></li></ul>
-            </div>
-          </div>
-        </div>
-        <div class="reveal"><div class="phone"><img data-shot="10_dark" alt="" loading="lazy" width="529" height="1150" /></div></div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-      <img class="icon reveal" src="icon.png" alt="" />
-      <h2 class="reveal" data-i18n="cta.t"></h2>
-      <p class="reveal" data-i18n="cta.p"></p>
-      <a class="store reveal" href="https://apps.apple.com/app/id6808509553" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
-        <span data-i18n="hero.store"></span>
-      </a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>© 2026 KoczanCraft</span>
-      <nav>
-        <a href="privacy.html" data-i18n="f.privacy"></a>
-        <a href="mailto:hello@koczancraft.com" data-i18n="f.contact"></a>
-        <a href="https://www.koczancraft.com/apps/" data-langbase="https://www.koczancraft.com/apps/" data-i18n="f.apps"></a>
-      </nav>
-    </div>
-  </footer>
-
-  <script>
-    // Claims mirror the approved App Store listing
-    // (recipe-app-public/docs/release/v1.0.0/ios/store-listing.md); keep them true.
-    // The .store pills link to the App Store page (live since 2026-10-27).
-    var I18N = {
-      en: {
-        "name": "RecipeTune",
-        "nav.features": "Features", "nav.devices": "iPad", "nav.pricing": "Pricing",
-        "hero.badge": "Now on the App Store",
-        "hero.title": "Your recipes,\n<em>ready to cook.</em>",
-        "hero.sub": "Screenshot a recipe or photograph a cookbook page. RecipeTune turns it into a clean recipe you can cook from, sized for however many people are at the table.",
-        "hero.store": "Download on the App Store",
-        "hero.note": "For iPhone and iPad, in English and Japanese.",
-        "scan.k": "Scan",
-        "scan.t": "Screenshot in.\n<em>Recipe out.</em>",
-        "scan.p": "Take a screenshot or a photo, or pick one you already have, and RecipeTune reads the ingredients and the steps for you.",
-        "scan.1": "Screenshots, or photos of any page",
-        "scan.2": "A recipe over several pages comes in as one",
-        "scan.3": "Edit anything, with the original kept alongside",
-        "serv.k": "Servings",
-        "serv.t": "Cook for two,\n<em>or ten.</em>",
-        "serv.p": "Cooking for two tonight and eight on Sunday? Change the servings and every amount changes with it.",
-        "serv.1": "Every ingredient follows the new servings",
-        "serv.2": "Your saved recipe stays exactly as it was",
-        "serv.3": "Groups like the sauce or the topping stay together",
-        "nutr.k": "Nutrition",
-        "nutr.t": "Nutrition,\n<em>at a glance.</em>",
-        "nutr.p": "See estimated calories and nutrients for one portion of every recipe, worked out from its ingredients, right below the steps.",
-        "nutr.1": "Calories, protein, fat and carbs per portion",
-        "nutr.2": "Sugars, fibre and salt one tap away",
-        "nutr.3": "Based on official food tables from Japan, the US, the UK and Finland",
-        "units.k": "Units",
-        "units.t": "Cups or grams,\n<em>your call.</em>",
-        "units.p": "Read any recipe in the units you cook with, and let the converter handle everything else in the kitchen.",
-        "units.1": "Cups and spoons, grams and millilitres, or ounces",
-        "units.2": "It asks which cup was meant, instead of guessing",
-        "units.3": "A converter tab for everything else",
-        "timers.k": "Timers",
-        "timers.t": "Timers\n<em>from the steps.</em>",
-        "timers.p": "Tap a time in a step and the timer starts. It follows you around the app, so you always know what's left.",
-        "timers.1": "Tap “15 minutes” in a step to start one",
-        "timers.2": "Visible on every screen and on the lock screen",
-        "timers.3": "Keeps running even if you close the app",
-        "shop.k": "Shopping",
-        "shop.t": "Your shopping list,\n<em>sent.</em>",
-        "shop.p": "Tick off what you already have. Send the rest to yourself, or to whoever is doing the shopping.",
-        "shop.1": "Tick off what's already in the cupboard",
-        "shop.2": "Copy it, or share it to any messaging app",
-        "shop.3": "Plain text anyone can read",
-        "org.k": "Your collection",
-        "org.t": "Organised\n<em>your way.</em>",
-        "org.p": "Keep every recipe in one calm place: pin your favourites, arrange them your way, and sort by the categories you name.",
-        "org.1": "Categories you name yourself",
-        "org.2": "Search by title or by any ingredient",
-        "org.3": "Works offline, syncs across your devices when you sign in",
-        "ipad.k": "iPhone, iPad and iPhone Duo",
-        "ipad.t": "At home on <em>every screen.</em>",
-        "ipad.p": "Laid out for iPad in any orientation, and made for iPhone Duo: both screens, with your place kept when you fold or unfold.",
-        "langs.k": "Two languages",
-        "langs.t": "English and <em>日本語</em>",
-        "langs.p": "Every screen in both, including recipes written in Japanese.",
-        "prem.k": "Premium",
-        "prem.t": "Unlimited scans\n<em>with Premium.</em>",
-        "prem.p": "Everything you need to cook is free. Premium is for people who scan a lot.",
-        "free.t": "Free", "free.price": "Always",
-        "free.1": "Your first five AI scans",
-        "free.2": "Then one short ad per scan",
-        "free.3": "Servings, units, timers and lists, always free",
-        "pro.t": "Premium", "pro.price": "Monthly or yearly, at your App Store's local price",
-        "pro.1": "Unlimited AI scans",
-        "pro.2": "No ads",
-        "pro.3": "Cancel any time in your Apple ID settings",
-        "cta.t": "Get RecipeTune",
-        "cta.p": "Available now for iPhone and iPad.",
-        "f.privacy": "Privacy", "f.contact": "Contact", "f.apps": "More apps"
-      },
-      ja: {
-        "name": "レシピチューン",
-        "nav.features": "機能", "nav.devices": "iPad", "nav.pricing": "料金",
-        "hero.badge": "App Storeで配信中",
-        "hero.title": "どのレシピも、\n<em>すぐ作れる。</em>",
-        "hero.sub": "レシピのスクショや料理本の写真から、食べる人数に合わせてそのまま作れるレシピに。",
-        "hero.store": "App Storeからダウンロード",
-        "hero.note": "iPhone・iPad対応。日本語と英語で使えます。",
-        "scan.k": "読み取り",
-        "scan.t": "スクショが、\n<em>そのままレシピに。</em>",
-        "scan.p": "スクリーンショットや写真を撮るか、手元にあるものを選ぶだけで、材料と作り方を読み取ります。",
-        "scan.1": "スクショでも、紙のレシピの写真でも",
-        "scan.2": "何ページにもわたるレシピも一つに",
-        "scan.3": "自由に直せて、元の画像も一緒に残ります",
-        "serv.k": "人数",
-        "serv.t": "2人分でも、\n<em>10人分でも。</em>",
-        "serv.p": "今夜は2人分、日曜日は8人分。人数を変えれば、材料の分量もまとめて変わります。",
-        "serv.1": "すべての材料が人数に合わせて変わります",
-        "serv.2": "保存したレシピはそのまま",
-        "serv.3": "たれや☆の調味料などのグループもまとめて",
-        "nutr.k": "栄養",
-        "nutr.t": "栄養の目安も、\n<em>ひと目で。</em>",
-        "nutr.p": "材料から、1人分のカロリーや栄養素の目安を計算。作り方のすぐ下で確認できます。",
-        "nutr.1": "1人分のカロリー・たんぱく質・脂質・炭水化物",
-        "nutr.2": "糖質・食物繊維・食塩相当量もタップで",
-        "nutr.3": "日本・米国・英国・フィンランドの公的な食品成分表をもとに計算",
-        "units.k": "単位",
-        "units.t": "カップでも、\n<em>グラムでも。</em>",
-        "units.p": "ふだん使う単位でどのレシピも読めて、その他の換算は換算ツールにおまかせ。",
-        "units.1": "カップと大さじ、グラムとミリリットル、オンス",
-        "units.2": "カップの大きさは、勝手に決めずに確認します",
-        "units.3": "キッチンでの換算は換算タブで",
-        "timers.k": "タイマー",
-        "timers.t": "作り方から、\n<em>そのままタイマー。</em>",
-        "timers.p": "作り方の中の時間をタップすればスタート。アプリのどこにいても、残り時間がわかります。",
-        "timers.1": "「15分」をタップするだけ",
-        "timers.2": "どの画面でも、ロック画面でも見えます",
-        "timers.3": "アプリを閉じても止まりません",
-        "shop.k": "買い物",
-        "shop.t": "買い物リストも、\n<em>すぐ送れる。</em>",
-        "shop.p": "家にあるものを外して、残りを自分に、または買い物に行く人に送れます。",
-        "shop.1": "家にあるものはチェックで外すだけ",
-        "shop.2": "コピーしても、メッセージアプリに共有しても",
-        "shop.3": "誰でも読める普通の文章で",
-        "org.k": "コレクション",
-        "org.t": "自分だけの\n<em>カテゴリで整理。</em>",
-        "org.p": "すべてのレシピを一か所に。お気に入りをピン留めして、好きな順番に並べられます。",
-        "org.1": "自分で名前をつけたカテゴリ",
-        "org.2": "料理名からも、材料からも探せます",
-        "org.3": "オフラインでも使え、サインインすれば端末間で同期",
-        "ipad.k": "iPhone・iPad・iPhone Duo",
-        "ipad.t": "どの画面でも、<em>ゆったりと。</em>",
-        "ipad.p": "iPadではどの向きでも見やすく。iPhone Duoでは両方の画面いっぱいに表示し、開閉しても今の画面が続きます。",
-        "langs.k": "二つの言語",
-        "langs.t": "日本語と<em>English</em>",
-        "langs.p": "すべての画面が両方に対応。日本語で書かれたレシピも読み取れます。",
-        "prem.k": "Premium",
-        "prem.t": "Premiumで\n<em>読み取り無制限。</em>",
-        "prem.p": "料理に必要なものはすべて無料。Premiumはたくさん読み取る人のために。",
-        "free.t": "無料", "free.price": "ずっと",
-        "free.1": "AIの読み取りは最初の5回が無料",
-        "free.2": "そのあとは読み取りごとに短い広告",
-        "free.3": "人数の変更、単位、タイマー、リストはずっと無料",
-        "pro.t": "Premium", "pro.price": "月額300円、または年額3,000円",
-        "pro.1": "AIの読み取りが無制限",
-        "pro.2": "広告なし",
-        "pro.3": "Apple IDの設定からいつでも解約できます",
-        "cta.t": "レシピチューンを始めよう",
-        "cta.p": "iPhone・iPadで配信中です。",
-        "f.privacy": "プライバシー", "f.contact": "お問い合わせ", "f.apps": "ほかのアプリ"
-      }
-    };
-
-    // Dish photos per language (the recipes that appear in that language's app screens).
-    var DISH = {
-      en: { hero1: "spaghetti-bolognese", hero2: "apple-crumble", serv: "apple-crumble", nutr: "apple-crumble", shop: "lemon-herb-roast-chicken" },
-      ja: { hero1: "nikujaga", hero2: "kabocha-no-nimono", serv: "kabocha-no-nimono", nutr: "kabocha-no-nimono", shop: "oyakodon" }
-    };
-    var MARQUEE = ["spaghetti-bolognese", "nikujaga", "sheet-pan-salmon", "tamagoyaki", "greek-salad", "oyakodon",
-      "lemon-herb-roast-chicken", "kabocha-no-nimono", "chocolate-chip-cookies", "tori-no-teriyaki", "banana-bread",
-      "tonjiru", "apple-crumble", "kyuri-no-asazuke"];
-
-    var ALT = {
-      en: { "01_library": "The recipe list", "02_scan_pages": "Two recipe pages captured for scanning", "03_scan_result": "The scanned recipe, ready to save", "04_servings": "A recipe scaled to eight servings", "05_units": "Which cup? The app asks", "06_converter": "The unit converter", "07_timers": "Steps with running timers", "07b_timers_list": "A timer shown on another screen", "08_shopping_list": "The shopping list", "09_categories": "Your own categories", "11_search": "Search by ingredient", "10_dark": "Dark mode", "ipad_01_library": "RecipeTune on iPad", "14_nutrition": "Estimated nutrition for one portion" },
-      ja: { "01_library": "レシピ一覧", "02_scan_pages": "読み取り用に撮影した2ページ", "03_scan_result": "読み取ったレシピ", "04_servings": "8人分にしたレシピ", "05_units": "どのカップか確認する画面", "06_converter": "換算ツール", "07_timers": "タイマーが動いている作り方", "07b_timers_list": "ほかの画面に表示されるタイマー", "08_shopping_list": "買い物リスト", "09_categories": "自分のカテゴリ", "11_search": "材料から検索", "10_dark": "ダークモード", "ipad_01_library": "iPad版レシピチューン", "14_nutrition": "1人分の栄養の目安" }
-    };
-
-    function apply(lang) {
-      var t = I18N[lang];
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var v = t[el.getAttribute("data-i18n")];
-        if (v == null) return;
-        if (v.indexOf("<") >= 0) el.innerHTML = v; else el.textContent = v;
-      });
-      document.querySelectorAll("img[data-shot]").forEach(function (img) {
-        var s = img.getAttribute("data-shot");
-        img.src = "assets/screens/" + lang + "/" + s + ".jpg";
-        img.alt = ALT[lang][s] || "";
-      });
-      document.querySelectorAll("img[data-dish]").forEach(function (img) {
-        img.src = "assets/dishes/" + DISH[lang][img.getAttribute("data-dish")] + ".jpg";
-      });
-      document.querySelectorAll(".lang button").forEach(function (b) {
-        b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
-      });
-      document.title = lang === "ja" ? "レシピチューン：どのレシピも、すぐ作れる" : "RecipeTune: your recipes, ready to cook";
-      // Cross-site links carry the language as a /en|/jp path.
-      document.querySelectorAll("[data-langbase]").forEach(function (a) {
-        a.href = a.getAttribute("data-langbase") + (lang === "ja" ? "jp" : "en");
-      });
-      try { localStorage.setItem("rt-lang", lang); } catch (e) {}
-    }
-
-    // Language-pinned URLs: <page>/en and <page>/jp (vercel.json rewrites). Read from the LAST
-    // path segment so they work on the subdomain and proxied under www.koczancraft.com/<app>/.
-    function langFromPath() {
-      var seg = location.pathname.replace(/\/+$/, "").split("/").pop();
-      return seg === "jp" ? "ja" : seg === "en" ? "en" : null;
-    }
-    function pinLangInUrl(lang) {
-      var base = location.pathname.replace(/\/+$/, "").replace(/\/(en|jp)$/, "")
-        .replace(/\/index\.html$/, "").replace(/\.html$/, "");
-      var target = base + "/" + (lang === "ja" ? "jp" : "en");
-      if (location.pathname !== target) history.replaceState(null, "", target + location.hash);
-    }
-    function initial() {
-      var p = langFromPath(); if (p) return p;
-      try { var s = localStorage.getItem("rt-lang"); if (s === "en" || s === "ja") return s; } catch (e) {}
-      return (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
-    }
-
-    // The dish strip: two copies back to back, so the loop is seamless.
-    var track = document.getElementById("marquee");
-    MARQUEE.concat(MARQUEE).forEach(function (d) {
-      var img = document.createElement("img");
-      img.src = "assets/dishes/" + d + ".jpg"; img.alt = ""; img.loading = "lazy";
-      track.appendChild(img);
-    });
-
-    // Fade sections in as they arrive.
-    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 }) : null;
-    document.querySelectorAll(".reveal").forEach(function (el) { io ? io.observe(el) : el.classList.add("in"); });
-
-    document.querySelectorAll(".lang button").forEach(function (b) {
-      b.addEventListener("click", function () { var l = b.getAttribute("data-lang"); apply(l); pinLangInUrl(l); });
-    });
-    apply(initial());
-  </script>
-</body>
-</html>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#201e1b;--red:#e6492d;--cream:#fbf8f3;--muted:#625e58;--line:#dedbd5;--ease:cubic-bezier(.2,.7,.25,1)}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Hiragino Sans",sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+a,button{color:inherit;text-decoration:none}
+button,input{font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1683d9;outline-offset:5px}
+.wrap{width:min(88%,1200px);margin:auto}
+.flex,header .wrap,nav,.brand,.actions,.langs,.store,footer .wrap{display:flex;align-items:center}
+header{position:sticky;top:0;z-index:8;background:rgba(251,248,243,.91);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid #24180010}
+header .wrap,footer .wrap{justify-content:space-between;height:78px}
+.brand{font-weight:730;font-size:22px;letter-spacing:-1px;gap:10px}
+.brand img,.end img{width:41px;aspect-ratio:1;border-radius:24%;box-shadow:0 2px 6px #3816080f,0 0 0 1px #0001}
+nav,.actions,.langs{gap:30px;font-size:14px;font-weight:550}
+nav a:hover,footer a:hover,.textlink:hover{color:var(--red)}
+.langs{gap:10px;font-size:13px}
+.langs button[aria-pressed=false]{color:#756f68}
+.langs button[aria-pressed=true]{font-weight:750}
+.langs button+button{border-left:1px solid #ccc6bf;padding-left:10px}
+.pill,.store{background:#201e1b;color:white;font-weight:600;border-radius:36px;padding:10px 21px;transition:transform .3s,background .3s}
+.pill:hover,.store:hover{transform:translateY(-2px);background:#403932}
+.hero{overflow:hidden;background:radial-gradient(ellipse 48% 62% at 76% 55%,#f7dec9,transparent 98%)}
+.hero .wrap{display:grid;grid-template-columns:49% 51%;align-items:center;min-height:clamp(660px,53vw,810px);padding:56px 0 72px}
+.copy{z-index:2;position:relative}
+h1,h2,h3{font-weight:650;line-height:1.02;letter-spacing:-.062em;text-wrap:balance}
+h1{font-size:clamp(62px,6.55vw,100px)}
+em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.058em;color:var(--red);font-size:1.1em}
+p{font-size:clamp(17px,1.4vw,21px);color:var(--muted);letter-spacing:-.018em;max-width:43ch;text-wrap:pretty}
+.copy p{margin:28px 0 34px;max-width:38ch}
+.actions{gap:26px;flex-wrap:wrap}
+.store{gap:11px;font-size:16px;letter-spacing:-.025em;padding:15px 24px;width:fit-content}
+.store svg{width:21px;height:24px;fill:white}
+.textlink{display:flex;gap:9px;align-items:center;font-size:15px}
+.textlink span{font-size:21px;transition:transform .3s}
+.textlink:hover span{transform:translateY(4px)}
+.art{position:relative;width:100%;aspect-ratio:1.045}
+.phone{width:43%;background:#110f0f;border-radius:15% / 7%;padding:1.25%;box-shadow:inset 0 0 0 1px #514c47,0 0 0 2px #aba49c,0 0 0 3px #383534,0 30px 45px -10px #44190542,0 6px 16px #271b1033;position:relative}
+.phone:after{content:"";position:absolute;background:#080808;width:29%;height:3.2%;border-radius:40px;left:35.5%;top:2.4%}
+.phone img{aspect-ratio:auto 529/1150;width:100%;display:block;border-radius:13% / 6%}
+.art .phone{position:absolute;top:2%;left:29%;transform:rotate(5deg);z-index:2}
+.print{width:45%;aspect-ratio:1.12;position:absolute;background:white;padding:1.15%;border-radius:7%;box-shadow:0 24px 40px -18px #6e381044,0 3px 8px #38241410;transform:rotate(var(--r)) translateY(var(--shift,0px));transition:transform .85s var(--ease)}
+.print img{width:100%;height:100%;display:block;object-fit:cover;border-radius:5%}
+.a{left:0;top:10%;--r:-13deg}.b{right:-3%;top:13%;--r:14deg;width:42%}.c{left:3%;bottom:10%;--r:8deg;width:41%}.d{right:-4%;bottom:2%;--r:-9deg}
+.label{display:flex;align-items:center;gap:10px;font-weight:650;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#b8361f;margin-bottom:22px}
+.label svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:clamp(46px,5vw,76px)}
+h2+p{margin-top:24px}
+.story{background:white;padding:110px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.visual{position:relative;aspect-ratio:1/1.04;border-radius:36px;overflow:hidden;background:#f3e6d8}
+.visual .phone{width:48%;padding:1.45%;position:absolute;top:13%;left:11%;transform:rotate(-7deg)}
+.visual .phone:last-child{left:44%;top:21%;transform:rotate(7deg)}
+.steps{display:grid;gap:0;margin:32px 0 0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--line);padding:16px 0;display:flex;align-items:baseline;gap:20px;letter-spacing:-.02em}
+.steps small{color:#a43926;font:italic 19px Georgia}
+.scale{padding:120px 0;background:#f8f3ec}
+.scale .split{gap:6%}
+.offer{display:block;font-size:14px;color:#675d55;margin-top:14px}
+.walk{display:grid;justify-items:center;gap:24px}
+.walk img{aspect-ratio:auto 390/844;width:min(100%,310px);border-radius:27px;box-shadow:0 20px 54px -22px #48291252,0 0 0 1px #40230f14}
+.choose{display:flex;padding:4px;background:#e9e1d7;border-radius:40px}
+.choose button{border-radius:32px;padding:12px 19px;font-size:15px;font-weight:600;min-height:44px}
+.choose [aria-pressed=true]{background:#211f1d;color:white}
+.scale .label{margin-bottom:22px}
+.scale p+p{margin-top:18px}
+.cook{background:#201f1d;color:white;padding:90px 0 55px;overflow:hidden}
+.cook .label{color:#ff886f}
+.cook .split{align-items:start}
+.cook p{color:#c7c2b9}
+.cook figure{position:relative;aspect-ratio:1/1.32;align-self:center}
+.cook .phone{width:57%;padding:1.7%;position:absolute;left:20%;top:2%;box-shadow:0 0 0 2px #999,0 0 0 4px black,0 0 100px #e88e5133}
+.cook .copy{padding-bottom:35px}
+.tabs{margin-top:38px}
+.tabs button{display:block;width:100%;text-align:left;border-top:1px solid #ffffff38;padding:19px 0;font-weight:600;font-size:21px;letter-spacing:-.03em;color:#c7c2b9}
+.tabs button:before{content:"+";float:right;color:inherit}
+.tabs button[aria-expanded=true]{color:#ff8971}
+.tabs button[aria-expanded=true]:before{content:"−"}
+.tabs p{font-size:16px;padding-bottom:23px;margin:0;max-width:95%}
+.devices{text-align:center;padding:90px 0 0;overflow:hidden;background:linear-gradient(#fff,#f5f0eb)}
+.devices p,.end p{margin:22px auto 44px;max-width:56ch}
+.tablet{overflow:hidden;margin:auto;width:min(92%,906px);height:clamp(290px,40vw,540px);padding:2% 2% 0;border-radius:5% 5% 0 0 / 9% 9% 0 0;background:#131313;box-shadow:0 0 0 3px #aaa,0 22px 75px #3c261638}
+.tablet img{width:100%;display:block;border-radius:3%}
+.end{text-align:center;padding:96px 0}
+.end img{width:84px;margin-bottom:24px}
+.end .store{margin:auto}
+footer{border-top:1px solid var(--line)}
+footer .wrap{font-size:14px;color:var(--muted)}
+footer .flex{gap:24px}
+[lang=ja] body{line-break:strict}
+:lang(ja):is(h1,h2,h3){font-family:"Hiragino Sans","Yu Gothic",sans-serif;font-weight:700;letter-spacing:-.05em;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+h1:lang(ja){font-size:clamp(45px,5vw,76px)}
+h2:lang(ja){font-size:clamp(36px,3.85vw,56px)}
+em:lang(ja){font:inherit}
+p:lang(ja){line-height:1.85}
+@media(max-width:1000px){
+.wrap{width:91%}nav{gap:17px}.actions{gap:17px}.hero .wrap{min-height:570px}.copy p{max-width:34ch}.store{padding:14px 17px;font-size:15px}.split{gap:5%}.cook .phone{width:66%;left:16%}.cook figure{aspect-ratio:1/1.54}.hero h1{font-size:6.1vw}.hero h1:lang(ja){font-size:5vw}.textlink{font-size:14px}
+}
+@media(min-width:761px) and (max-width:1120px){.hero .copy p{max-width:94%}}
+@media(max-width:760px){
+nav{display:none}.wrap{width:88%}header .wrap{height:64px;width:91%}.brand{font-size:18px;gap:7px}.brand img{width:34px}.brand:lang(ja){font-size:15px}.pill{padding:8px 13px;font-size:13px}.langs{font-size:12px;gap:7px}.langs button+button{padding-left:7px}header .actions{gap:13px}
+.hero .wrap,.split{grid-template-columns:1fr;gap:42px}.hero .wrap{padding:52px 0 44px;text-align:center;gap:46px}.hero h1{font-size:clamp(36px,11.5vw,73px)}.hero h1:lang(ja){font-size:9.5vw}.copy p{margin:21px auto 26px;max-width:36ch;font-size:16px}.actions{justify-content:center}.art{width:min(98%,460px);margin:auto}.hero .textlink{display:none}.hero .store{padding:13px 21px}.hero{background:radial-gradient(ellipse 80% 43% at 50% 80%,#f7dec9,transparent)}
+.story,.scale,.end{padding:70px 0}.visual{grid-row:2;border-radius:24px}.label{margin-bottom:15px}h2{font-size:clamp(40px,10vw,58px)}h2:lang(ja){font-size:8.2vw}.split p{margin:18px 0 0;font-size:16px}.steps{margin-top:22px}.steps li{font-size:15px;padding:12px 0} .walk{gap:18px}.choose button{padding:10px 14px;font-size:14px}.offer{font-size:13px}.cook,.devices{padding-top:70px}.cook .copy{padding:0}.cook figure{width:min(90%,410px);margin:auto;aspect-ratio:1/1.57}.tabs{margin-top:24px}.tabs p{margin:0}.tabs button{font-size:18px}.end img{width:68px}.devices p,.end p{font-size:16px;margin-bottom:36px}.tablet{width:100%;height:54vw}footer .wrap{height:auto;flex-direction:column-reverse;gap:19px;padding:30px 0;font-size:13px}
+}
+@media(max-width:370px){.brand img{display:none}.actions{gap:10px}}
+@media(prefers-reduced-motion:no-preference){.art .phone{animation:arrive .9s var(--ease) both}@keyframes arrive{from{opacity:0;translate:0 25px}}.change{animation:fade .38s ease}@keyframes fade{from{opacity:.5;translate:0 6px}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="icon.png" alt="">RecipeTune</a>
+<nav><a href="#scan" data-ja="読み取り">Scan</a><a href="#scale" data-ja="分量調整">Scale</a><a href="#cook" data-ja="調理">Cook</a><a href="#premium" data-ja="料金">Pricing</a></nav>
+<div class="actions"><div class="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div>
+<a class="pill" href="https://apps.apple.com/app/id6808509553" data-ja="入手">Get the app</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="copy">
+<h1 data-ja="スクショから、<br><em>今日のごはんへ。</em>">From screenshot<br><em>to supper.</em></h1>
+<p data-ja="スクショを共有すると、材料と手順がひとつのレシピに。人数や手持ちの量に合わせて分量を調整できます。">Turn recipe screenshots into editable ingredients and steps. Scale by servings or by what you have.</p>
+<div class="actions">
+<a class="store" href="https://apps.apple.com/app/id6808509553"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-ja="App Storeからダウンロード">Download on the App Store</span></a>
+<a class="textlink" href="#scan" data-ja="使い方を見る <span>↓</span>">See how it works <span>↓</span></a>
+</div><small class="offer" data-ja="iPhone・iPad対応　最初の5回は無料<br>その後も広告を見れば無料で読み取れます。">iPhone &amp; iPad &nbsp;·&nbsp; First 5 AI scans free<br>Then scan for free with one ad per scan.</small></div>
+<div class="art">
+<div class="print a"><img src="assets/dishes/spaghetti-bolognese.jpg" alt=""></div>
+<div class="print b"><img src="assets/dishes/greek-salad.jpg" alt=""></div>
+<div class="print c"><img src="assets/dishes/chocolate-chip-cookies.jpg" alt=""></div>
+<div class="print d"><img src="assets/dishes/sheet-pan-salmon.jpg" alt=""></div>
+<figure class="phone"><img data-shot="01_library" alt="My Recipes on iPhone" data-alt="iPhoneのマイレシピ一覧" fetchpriority="high"></figure>
+</div></div></section>
+<section class="story" id="scan"><div class="wrap split">
+<div class="visual">
+<figure class="phone"><img data-shot="02_scan_pages" alt="Reviewing a recipe photo" data-alt="読み取るページを確認" loading="lazy"></figure>
+<figure class="phone"><img data-shot="03_scan_result" alt="Editing the scanned ingredients" data-alt="読み取った材料の編集" loading="lazy"></figure>
+</div>
+<div><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v12h16V10h-3"/></svg><span data-ja="レシピの読み取り">Scan a recipe</span></div>
+<h2 data-ja="写真は10枚まで。<br>レシピは<em>ひとつ。</em>">Up to 10 photos.<br><em>One recipe.</em></h2>
+<p data-ja="材料と作り方が別々のスクショでも、まとめて読み取れます。料理本のページはアプリのカメラで撮影できます。">Ingredients in one screenshot, directions in another? Scan them together. For a cookbook, photograph the pages in RecipeTune.</p>
+<ol class="steps">
+<li><small>01</small><span data-ja="「写真」で画像を選び、共有先にレシピチューンを選択。">In Photos, select your screenshots and share them to RecipeTune.</span></li>
+<li><small>02</small><span data-ja="「読み取る」をタップ。複数枚なら順番を確認し、必要に応じて切り取ります。">Tap Scan. Check the order for multiple pages and crop if needed.</span></li>
+<li><small>03</small><span data-ja="元の写真と見比べて、内容を直して保存。">Compare the scan with the original, correct any mistakes and save.</span></li>
+</ol></div></div></section>
+<section id="scale" class="scale"><div class="wrap split">
+<div><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span data-ja="分量調整">Ingredient scaling</span></div>
+<h2 data-ja="鶏もも肉は<br><em>320g。</em>"><em>320 g</em> of chicken.<br>Now what?</h2>
+<p data-ja="唐揚げのレシピは鶏もも肉200g分。材料の「鶏もも肉」をタップし、手持ちの量に320と入力して「この量に合わせる」をタップ。">The karaage recipe calls for 200 g of chicken. Tap Chicken thigh, type 320 in “I have” and tap “Scale to this amount”.</p>
+<p data-ja="醤油は大さじ2から大さじ3.2に。分量を固定した揚げ油は500mlのままです。">Soy sauce goes from 2 to 3.2 tablespoons. Frying oil stays at 500 ml because it’s marked as fixed.</p></div>
+<div class="walk">
+<div class="choose" role="group" aria-label="Scaling example">
+<button aria-pressed="true" aria-controls="entry" data-ja="手持ちの量を入力">Enter amount</button>
+<button aria-pressed="false" aria-controls="result" data-ja="調整後のレシピ">Scaled recipe</button>
+</div>
+<img id="entry" data-shot="ingredient_sheet_typed" alt="Chicken thigh amount field with 320 g entered" data-alt="鶏もも肉の手持ちの量に320gと入力した画面" loading="lazy">
+<img hidden id="result" data-shot="recipe_matched" alt="Scaled karaage recipe with 3.2 tablespoons of soy sauce and fixed frying oil" data-alt="醤油が大さじ3.2になり、揚げ油は固定された唐揚げのレシピ" loading="lazy">
+</div></div></section>
+<section class="cook" id="cook"><div class="wrap split">
+<div class="copy"><div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v19l-7-5-7 5z"/></svg><span data-ja="調理中のサポート">In the kitchen</span></div>
+<h2 data-ja="どこまで作ったか、<br><em>ひと目で。</em>">Right where<br><em>you left off.</em></h2>
+<p data-ja="手順の番号をタップすると、それより前の手順にチェックが付き、今の手順が目立ちます。アプリを再起動すると印は消えます。">Tap a step number to highlight it and check off earlier steps. The mark lasts for this session on this device.</p>
+<div class="tabs">
+<button aria-controls="timers" data-screen="07_timers" data-ja="手順からタイマーを開始">Start a timer from a step</button>
+<p id="timers" data-ja="手順の中で下線の付いた時間をタップすると、タイマーが始まります。複数のタイマーを同時に使えます。">Tap an underlined time in a step to start a timer. You can run several timers at once.</p>
+<button aria-controls="units" data-screen="05_units" data-ja="グラム・ミリリットルで表示">See grams and milliliters</button>
+<p id="units" data-ja="「g/ml」をタップすると、換算できる材料の分量をグラムやミリリットルで表示します。さやいんげんの本数はそのままです。">Tap g/ml to convert supported amounts. In this crumble, flour changes to grams and apples stay in pieces.</p>
+<button aria-controls="shopping" data-screen="08_shopping_list" data-ja="買い物リストを共有">Share a shopping list</button>
+<p id="shopping" data-ja="買いたい材料にチェックを入れて、リストをコピーしたり共有したりできます。">Tick the ingredients you need, then copy or share the list.</p>
+<button aria-controls="nutrition" data-screen="14_nutrition" data-ja="栄養の目安を確認">Check nutrition estimates</button>
+<p id="nutrition" data-ja="手順の下でカロリーや栄養の目安を確認できます。人数が不明な場合はレシピ全体の値です。">Below the steps, see estimated calories and nutrients per portion. If the serving count is unknown, estimates cover the whole recipe.</p>
+</div></div>
+<figure><div class="phone"><img id="feature" loading="lazy" alt=""></div></figure>
+</div></section>
+<section id="ipad" class="devices"><div class="wrap">
+<h2 data-ja="保存はiPhoneで。<br>料理は<em>iPadで。</em>">Save on iPhone.<br>Cook on <em>iPad.</em></h2>
+<p data-ja="サインインしてレシピを端末間で同期。マイレシピを下に引っ張ると、ほかの端末での変更を確認できます。日本語と英語に対応しています。">Sign in to sync your recipes across devices. Pull down on My Recipes to check for changes. Available in English and Japanese.</p>
+<figure class="tablet"><img data-shot="ipad_01_library" loading="lazy" alt="Recipe library on iPad" data-alt="iPadのマイレシピ一覧"></figure>
+</div></section>
+<section id="premium" class="end wrap"><img src="icon.png" alt="" loading="lazy">
+<h2 data-ja="今夜は、<em>何を作ろう？</em>">What’s for <em>dinner?</em></h2>
+<p data-ja="最初の5回は無料でAI読み取り。その後も短い広告を1回見るごとに、無料で1回読み取れます。月額または年額のプレミアムなら、広告なしで読み取り回数も無制限。手入力や分量調整、タイマーはいつでも無料です。">Start with five free AI scans. After that, watch a short ad for each additional free scan. Optional monthly or yearly Premium gives you unlimited scans without ads. Manual entry, scaling and timers stay free.</p>
+<a class="store" href="https://apps.apple.com/app/id6808509553"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-ja="App Storeからダウンロード">Download on the App Store</span></a>
+</section></main>
+<footer><div class="wrap"><span>© 2027 Koczan Craft</span><div class="flex"><a id="privacy" href="privacy.html" data-ja="プライバシー">Privacy</a><a href="mailto:hello@koczancraft.com" data-ja="お問い合わせ">Contact</a><a id="apps" href="https://www.koczancraft.com/apps/" data-ja="ほかのアプリ">More apps</a></div></div></footer>
+<script>
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const texts=all('[data-ja]').map(el=>[el,el.innerHTML]);
+const screens=all('[data-shot]').map(el=>[el,el.alt]);
+const tabs=all('[data-screen]');
+const siteUrl='https://www.koczancraft.com/';
+const shot=(lang,id)=>'assets/screens/'+lang+'/'+id+(/^[0-9]|^ipad/.test(id)?'.jpg':'.png');
+let lang,current=tabs[0];
+function show(button){
+  current=button;
+  for(const tab of tabs){
+    tab.setAttribute('aria-expanded',tab===button);
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=tab!==button;
+  }
+  const img=one('#feature');
+  img.src=shot(lang,button.dataset.screen);
+  img.alt=button.textContent;
+  img.classList.remove('change');
+  void img.offsetWidth;
+  img.classList.add('change');
+}
+tabs.forEach(button=>button.onclick=()=>show(button));
+const choices=all('.choose button');
+choices.forEach(button=>button.onclick=()=>{
+  for(const option of choices){
+    option.setAttribute('aria-pressed',option===button);
+    const shotEl=document.getElementById(option.getAttribute('aria-controls'));
+    shotEl.hidden=option!==button;
+    shotEl.classList.toggle('change',option===button);
+  }
+});
+function localise(code,pin=false){
+  lang=code;
+  const ja=lang==='ja',suffix=ja?'jp':'en';
+  document.documentElement.lang=lang;
+  one('.langs').setAttribute('aria-label',ja?'言語':'Language');
+  one('.choose').setAttribute('aria-label',ja?'分量調整の例':'Scaling example');
+  document.title=ja?'レシピチューン｜スクショから、今日のごはんへ。':'RecipeTune — From screenshot to supper';
+  texts.forEach(([el,en])=>el.innerHTML=ja?el.dataset.ja:en);
+  screens.forEach(([el,alt])=>{el.src=shot(lang,el.dataset.shot);el.alt=ja?el.dataset.alt:alt});
+  all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  one('#apps').href=siteUrl+'apps/'+suffix;
+  one('#privacy').href=location.protocol==='file:'?siteUrl+'recipetune/privacy/'+suffix:'privacy/'+suffix;
+  if(pin && location.protocol!=='file:'){
+    const path=location.pathname.replace(/\/+$/,'').replace(/\/(en|jp|index\.html)$/,'');
+    const url=new URL(location.href);
+    url.pathname=path+'/'+suffix;
+    url.searchParams.delete('lang');
+    history.replaceState(null,'',url);
+  }
+  try{localStorage.setItem('rt-lang',lang)}catch{}
+  show(current);
+}
+all('[data-lang]').forEach(b=>b.onclick=()=>localise(b.dataset.lang,true));
+let saved;
+try{saved=localStorage.getItem('rt-lang')}catch{}
+const last=location.pathname.split('/').filter(Boolean).pop();
+const preferred=new URLSearchParams(location.search).get('lang')||saved||navigator.language;
+localise(last==='jp'?'ja':last==='en'?'en':/^ja|^jp/.test(preferred)?'ja':'en');
+const art=one('.art');
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  const prints=all('.print');
+  art.onpointermove=e=>{
+    const box=art.getBoundingClientRect();
+    const dy=(e.clientY-box.top)/box.height-.5;
+    prints.forEach((p,i)=>p.style.setProperty('--shift',dy*(i%2?24:-24)+'px'));
+  };
+  art.onpointerleave=()=>prints.forEach(p=>p.style.removeProperty('--shift'));
+}
+</script></body></html>
