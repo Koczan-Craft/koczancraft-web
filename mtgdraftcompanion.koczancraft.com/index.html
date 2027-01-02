@@ -791,8 +791,8 @@ function renderColors(){
   const twice=matches.filter(c=>c.cost.split('{'+k+'}').length>2).length;
   btn.dataset.color=k;
   btn.title=colorNames[k][+ja];
-  btn.setAttribute('aria-label',btn.title+' '+n+' '+pct+(twice?tr(', '+twice+' with two or more','、同じ色が2つ以上 '+twice+'枚'):''));
-  btn.innerHTML=icon(k)+'<b>'+n+'</b><small>'+pct+'</small>'+(twice?'<span>'+icon(k)+icon(k)+twice+'</span>':'');
+  btn.setAttribute('aria-label',btn.title+' '+n+' '+pct+(twice?tr(' '+twice+' with two or more',' '+twice+'枚は同じ色が2つ以上'):''));
+  btn.innerHTML=icon(k)+'<b>'+n+'</b> <small>'+pct+'</small> '+(twice?'<span>'+icon(k)+icon(k)+twice+'</span>':'');
   btn.onclick=()=>inspect(k);$('#colors').append(btn)
  }
 }
@@ -844,14 +844,14 @@ function language(l){
   if(apple?.querySelector('.sub')){
   apple.pathname=apple.pathname.replace(/^\/(us|jp)\//,ja?'/jp/':'/us/');
   apple.querySelector('.sub').textContent=ja?'ダウンロード':'Download on the';
-  apple.setAttribute('aria-label',ja?'App Storeでダウンロード':'Download on the App Store');
+  apple.removeAttribute('aria-label');
   }
   if(play?.querySelector('.sub')){
   const listing=new URL(play.href);
   listing.searchParams.set('hl',ja?'ja':'en');
   play.href=listing.href;
   play.querySelector('.sub').textContent=ja?'ダウンロード':'GET IT ON';
-  play.setAttribute('aria-label',ja?'Google Playでダウンロード':'Get it on Google Play');
+  play.removeAttribute('aria-label');
   }
  });
  all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(l===b.dataset.lang)));
