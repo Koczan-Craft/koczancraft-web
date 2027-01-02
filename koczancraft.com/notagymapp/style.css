@@ -43,3 +43,7 @@ details p{margin:0 0 24px}
  .questions{gap:6px}
  .steps article{padding-top:10px}
 }
+
+html:lang(ja) p,html:lang(ja) li,html:lang(ja) dd{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+html:lang(ja) .policy h1{font-size:clamp(1.4rem,7.8vw,2.125rem);line-height:1.4}
+@media(max-width:370px){html:lang(ja) summary{font-size:16px;gap:8px}}

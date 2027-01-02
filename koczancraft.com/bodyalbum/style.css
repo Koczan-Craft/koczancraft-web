@@ -43,3 +43,6 @@ details{padding:1.2rem 0;border-bottom:1px solid var(--line)}
 summary{font-weight:600;cursor:pointer}
 details p{max-width:45rem}
 @media(max-width:740px){.hero,.steps,.pro{grid-template-columns:1fr;gap:1.5rem}.steps{margin-top:2rem}.hero p{font-size:1.03rem}header,nav{gap:.7rem}.brand{font-size:1.16rem}.brand img{width:32px;height:32px}header{font-size:.85rem}footer{justify-content:flex-start}}
+
+html:lang(ja) p,html:lang(ja) li,html:lang(ja) dd{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+html:lang(ja) article h1{font-size:clamp(1.4rem,7.8vw,2.125rem);line-height:1.4}

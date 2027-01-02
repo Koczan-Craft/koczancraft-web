@@ -85,6 +85,12 @@
       .topbar { padding: 10px 16px; }
       .home span { display: none; }
     }
+  html:lang(ja) p,html:lang(ja) li,html:lang(ja) dd{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+    .wrap[data-lang="ja"] h1{font-size:clamp(1.4rem,7.6vw,2.125rem);line-height:1.45}
+    .wrap[data-lang="ja"] td{line-break:strict;text-wrap:balance}
+    .wrap[data-lang="ja"] a{overflow-wrap:anywhere}
+    .wrap[data-lang="ja"] td:first-child{min-width:12em}
+
   </style>
 </head>
 <body>
@@ -299,7 +305,7 @@
 
   <!-- ============================ 日本語 ============================ -->
   <div class="wrap" data-lang="ja" hidden>
-    <h1>プライバシーポリシー — レシピチューン</h1>
+    <h1><span style="display:inline-block">プライバシーポリシー</span> <span style="display:inline-block">— レシピチューン</span></h1>
     <p class="updated">最終更新日：2026年9月23日</p>
 
     <p class="lede">レシピチューン（RecipeTune、以下「本アプリ」）は、レシピの写真を、分量調整や調理に使える形の
@@ -448,7 +454,7 @@
     <p>解約はアプリ内ではなく、Apple IDの設定から行います。解約しても更新が停止するだけで、
     レシピはそのまま残り、無料プランとしてアプリを引き続きご利用いただけます。</p>
 
-    <h2>7. 端末内のデータとオフライン利用</h2>
+    <h2><span style="display:inline-block">7. 端末内のデータと</span><span style="display:inline-block">オフライン利用</span></h2>
     <p>本アプリは<strong>ローカルファースト</strong>です。レシピは端末内のデータベースに保存され、
     オフラインでも完全に動作します。サインイン中かつオンラインの場合、変更はお客様専用のクラウドに同期
     され、別の端末でもご利用いただけます。2台の端末で同じレシピを変更した場合は、より新しい変更が優先

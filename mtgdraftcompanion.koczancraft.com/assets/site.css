@@ -474,3 +474,7 @@ body:has(dialog[open]){overflow:hidden}
 
 .strip svg{stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .credits{padding:16px;text-align:center;font-size:12px;color:#bbc5d6;background:var(--ink)}.credits a:hover{text-decoration:underline}
+
+html:lang(ja) p,html:lang(ja) li,html:lang(ja) dd{line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+#landing:lang(ja) footer h2 > *{display:inline-block}
+#updates:lang(ja) summary .ja{text-wrap:balance}
