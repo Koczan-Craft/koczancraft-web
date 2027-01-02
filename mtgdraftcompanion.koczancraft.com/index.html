@@ -838,7 +838,22 @@ function language(l){
  document.title=ja?'MTG Draft Companion · 仲間とドラフト。':'MTG Draft Companion · Draft night, all in one app';
  nodes.forEach(n=>n.innerHTML=n.dataset[l]);
  $('#prev').ariaLabel=ja?'前の画面':'Previous screen';$('#next').ariaLabel=ja?'次の画面':'Next screen';
- all('.badges').forEach(box=>{const captions=box.querySelectorAll('.sub');captions[0].textContent=ja?'ダウンロード':'Download on the';captions[1].textContent=ja?'ダウンロード':'GET IT ON';box.querySelectorAll('a').forEach(a=>a.removeAttribute('aria-label'))});
+ all('.badges').forEach(box=>{
+  const apple=box.querySelector('a[href^="https://apps.apple.com/"]');
+  const play=box.querySelector('a[href^="https://play.google.com/"]');
+  if(apple?.querySelector('.sub')){
+  apple.pathname=apple.pathname.replace(/^\/(us|jp)\//,ja?'/jp/':'/us/');
+  apple.querySelector('.sub').textContent=ja?'ダウンロード':'Download on the';
+  apple.setAttribute('aria-label',ja?'App Storeでダウンロード':'Download on the App Store');
+  }
+  if(play?.querySelector('.sub')){
+  const listing=new URL(play.href);
+  listing.searchParams.set('hl',ja?'ja':'en');
+  play.href=listing.href;
+  play.querySelector('.sub').textContent=ja?'ダウンロード':'GET IT ON';
+  play.setAttribute('aria-label',ja?'Google Playでダウンロード':'Get it on Google Play');
+  }
+ });
  all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(l===b.dataset.lang)));
  $('#heroImg').src=screens[l+'-grid.webp'];$('#heroImg').alt=ja?'ミカのデッキ':'Mika’s draft deck';
 
